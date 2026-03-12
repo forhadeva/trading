@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fundify | Premium Trading Platform</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap');
+
+        :root {
+            --primary: #0088ff;
+            --primary-glow: rgba(0, 136, 255, 0.5);
+            --bg-dark: #020617;
+            --card-bg: rgba(15, 23, 42, 0.6);
+            --text-main: #f8fafc;
+            --text-dim: #94a3b8;
+            --glass-border: rgba(255, 255, 255, 0.1);
+            --input-bg: rgba(15, 23, 42, 0.8);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Outfit', sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: #00040f;
+            /* very dark blue/black */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow-x: hidden;
+            color: var(--text-main);
+            padding: 20px;
+        }
+
+        /* Use login image as the main outer container, just like the reference design's outer box */
+        .main-wrapper {
+            position: relative;
+            width: 100%;
+            max-width: 1400px;
+            height: 90vh;
+            min-height: 700px;
+            background-image: url('assest/login.jpeg');
+            background-size: cover;
+            background-position: center;
+            border-radius: 40px;
+            display: flex;
+            align-items: center;
+            padding-left: 8%;
+            /* push the form card slightly from the left edge */
+            box-shadow: 0 0 80px rgba(0, 136, 255, 0.25), 0 40px 80px rgba(0, 0, 0, 0.9);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            overflow: hidden;
+        }
+
+        /* Optional slight dark overlay if needed to make text pop */
+        .main-wrapper::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at 20% 50%, rgba(0, 136, 255, 0.15) 0%, transparent 60%),
+                rgba(2, 6, 23, 0.2);
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        /* Inner form box, styled to float inside exactly like the reference image */
+        .form-card {
+            position: relative;
+            z-index: 2;
+            width: 100%;
+            max-width: 480px;
+            background: var(--card-bg);
+            backdrop-filter: blur(25px);
+            -webkit-backdrop-filter: blur(25px);
+            border: 1px solid var(--glass-border);
+            border-radius: 32px;
+            padding: 50px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.6);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .brand-logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 30px;
+            justify-content: center;
+        }
+
+        .brand-logo img {
+            width: 40px;
+            filter: drop-shadow(0 0 8px var(--primary-glow));
+        }
+
+        .brand-logo span {
+            font-size: 1.5rem;
+            font-weight: 800;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .brand-logo .sub {
+            font-size: 0.7rem;
+            display: block;
+            color: var(--text-dim);
+            font-weight: 400;
+            letter-spacing: 2px;
+            margin-top: -5px;
+        }
+
+        .auth-tabs {
+            display: flex;
+            background: rgba(2, 6, 23, 0.5);
+            padding: 4px;
+            border-radius: 14px;
+            margin-bottom: 30px;
+            width: 100%;
+            border: 1px solid var(--glass-border);
+        }
+
+        .auth-tabs button {
+            flex: 1;
+            background: transparent;
+            border: none;
+            color: var(--text-dim);
+            padding: 10px 0;
+            font-size: 0.95rem;
+            font-weight: 500;
+            cursor: pointer;
+            border-radius: 11px;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .auth-tabs button.active {
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--text-main);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        h2 {
+            font-size: 2.2rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+            letter-spacing: -0.5px;
+            text-align: center;
+        }
+
+        h2 span {
+            color: var(--primary);
+            text-shadow: 0 0 20px var(--primary-glow);
+        }
+
+        .welcome-text {
+            color: var(--text-dim);
+            font-size: 0.95rem;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.9rem;
+            font-weight: 500;
+            margin-bottom: 8px;
+            color: var(--text-main);
+        }
+
+        .input-box {
+            position: relative;
+        }
+
+        .input-box i {
+            position: absolute;
+            left: 18px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-dim);
+            font-size: 1.1rem;
+            transition: color 0.3s;
+        }
+
+        .input-box input {
+            width: 100%;
+            padding: 14px 20px 14px 52px;
+            background: var(--input-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 14px;
+            color: var(--text-main);
+            font-size: 1rem;
+            outline: none;
+            transition: all 0.3s ease;
+        }
+
+        .input-box input:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 4px rgba(0, 136, 255, 0.15);
+            background: rgba(15, 23, 42, 0.9);
+        }
+
+        .input-box input:focus+i {
+            color: var(--primary);
+        }
+
+        .input-box .toggle-pass {
+            left: auto;
+            right: 18px;
+            cursor: pointer;
+        }
+
+        .form-options {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            font-size: 0.9rem;
+        }
+
+        .remember {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+            color: var(--text-dim);
+            transition: color 0.3s;
+        }
+
+        .remember:hover {
+            color: var(--text-main);
+        }
+
+        .remember input {
+            accent-color: var(--primary);
+            width: 16px;
+            height: 16px;
+        }
+
+        .forgot-link {
+            color: var(--text-dim);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .forgot-link:hover {
+            color: var(--primary);
+        }
+
+        .login-btn {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(135deg, #0088ff 0%, #0066cc 100%);
+            border: none;
+            border-radius: 14px;
+            color: white;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 12px;
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 0 10px 20px -5px rgba(0, 136, 255, 0.4);
+        }
+
+        .login-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 15px 25px -5px rgba(0, 136, 255, 0.5);
+            filter: brightness(1.1);
+        }
+
+        .login-btn i {
+            font-size: 0.9rem;
+            transition: transform 0.3s;
+        }
+
+        .login-btn:hover i {
+            transform: translateX(5px);
+        }
+
+        .separator {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin: 25px 0;
+            color: var(--text-dim);
+            font-size: 0.85rem;
+        }
+
+        .separator::before,
+        .separator::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: var(--glass-border);
+        }
+
+        .social-btns {
+            display: flex;
+            gap: 15px;
+        }
+
+        .social-btn {
+            flex: 1;
+            padding: 12px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--glass-border);
+            border-radius: 12px;
+            color: var(--text-main);
+            font-size: 0.95rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .social-btn:hover {
+            background: rgba(255, 255, 255, 0.08);
+            border-color: rgba(255, 255, 255, 0.2);
+            transform: translateY(-2px);
+        }
+
+        .signup-text {
+            text-align: center;
+            margin-top: 25px;
+            color: var(--text-dim);
+            font-size: 0.95rem;
+        }
+
+        .signup-text a {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .login-section>* {
+            animation: fadeIn 0.8s ease backwards;
+        }
+
+        .login-section>*:nth-child(2) {
+            animation-delay: 0.1s;
+        }
+
+        .login-section>*:nth-child(3) {
+            animation-delay: 0.2s;
+        }
+
+        .login-section>*:nth-child(4) {
+            animation-delay: 0.3s;
+        }
+
+        .login-section form>* {
+            animation: fadeIn 0.8s ease backwards;
+        }
+
+        .login-section form>*:nth-child(1) {
+            animation-delay: 0.4s;
+        }
+
+        .login-section form>*:nth-child(2) {
+            animation-delay: 0.5s;
+        }
+
+        .login-section form>*:nth-child(3) {
+            animation-delay: 0.6s;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            body {
+                padding: 15px;
+                /* Ensures outer wrapper has space outside it on the screen */
+            }
+
+            .main-wrapper {
+                border-radius: 24px;
+                padding: 30px 15px;
+                /* Space inside the background holding the form container */
+                height: auto;
+                min-height: calc(100vh - 30px);
+                /* Fill most of the screen minus the padding */
+                justify-content: center;
+                background-position: center;
+                /* keep graphic centered on mobile */
+            }
+
+            .form-card {
+                padding: 35px 25px;
+                width: 100%;
+                max-width: 100%;
+                /* allows form to comfortably fit mobile screens without forced min widths */
+            }
+
+            h2 {
+                font-size: 1.8rem;
+            }
+
+            .brand-logo img {
+                width: 35px;
+            }
+
+            .brand-logo span {
+                font-size: 1.3rem;
+            }
+
+            .social-btns {
+                flex-direction: column;
+            }
+
+            .social-btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="main-wrapper">
+        <!-- Form Section -->
+        <main class="form-card">
+            <div class="brand-logo">
+                <img src="assest/logo.jpeg" alt="Fundify Logo">
+                <div>
+                    <span>Fundify</span>
+                    <span class="sub">TRADING PLATFORM</span>
+                </div>
+            </div>
+
+            <div class="auth-tabs">
+                <button class="active">Login</button>
+                <button onclick="window.location.href='register.html'">Register</button>
+            </div>
+
+            <h2>Welcome <span>Back</span></h2>
+            <p class="welcome-text">Login to your account and start trading with Fundify</p>
+
+            <form id="loginForm" onsubmit="handleLogin(event)">
+                <div class="form-group">
+                    <label>Email Address</label>
+                    <div class="input-box">
+                        <i class="fa-regular fa-envelope"></i>
+                        <input type="email" placeholder="Enter your email" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Password</label>
+                    <div class="input-box">
+                        <i class="fa-solid fa-lock"></i>
+                        <input type="password" placeholder="Enter your password" required>
+                        <i class="fa-regular fa-eye toggle-pass"></i>
+                    </div>
+                </div>
+
+                <div class="form-options">
+                    <label class="remember">
+                        <input type="checkbox"> Remember me
+                    </label>
+                    <a href="#" class="forgot-link">Forgot Password?</a>
+                </div>
+
+                <button type="submit" class="login-btn">
+                    Login Now <i class="fa-solid fa-chevron-right"></i>
+                </button>
+            </form>
+
+            <div class="separator">Or continue with</div>
+
+            <div class="social-btns">
+                <button class="social-btn">
+                    <i class="fa-brands fa-google" style="color: #ea4335;"></i> Google
+                </button>
+                <button class="social-btn">
+                    <i class="fa-brands fa-apple"></i> Apple
+                </button>
+                <button class="social-btn">
+                    <i class="fa-brands fa-facebook" style="color: #1877f2;"></i> Facebook
+                </button>
+            </div>
+
+
+        </main>
+    </div>
+
+    <!-- Script overlay for password toggle if needed -->
+    <script>
+        function handleLogin(e) {
+            e.preventDefault();
+            // In a real app, we'd authenticate here. For now, simulate redirect.
+            window.location.href = 'dashboard.html';
+        }
+
+        document.querySelectorAll('.toggle-pass').forEach(toggle => {
+            toggle.addEventListener('click', function () {
+                const input = this.previousElementSibling;
+                if (input.type === 'password') {
+                    input.type = 'text';
+                    this.classList.remove('fa-eye');
+                    this.classList.add('fa-eye-slash');
+                } else {
+                    input.type = 'password';
+                    this.classList.remove('fa-eye-slash');
+                    this.classList.add('fa-eye');
+                }
+            });
+        });
+    </script>
+</body>
+
+</html>

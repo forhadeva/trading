@@ -1,0 +1,61 @@
+/* Custom styles for Fundifys */
+
+:root {
+    --brand-blue: #2563eb;
+    --brand-glow: #0ea5e9;
+    --navy-dark: #020617;
+    --cyan: #22d3ee;
+}
+
+/* Scroll Reveal Base */
+.reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Glassmorphism Header on Scroll */
+header.active {
+    padding-top: 1rem;
+    padding-bottom: 1rem;
+}
+
+header.active>div {
+    background: rgba(2, 6, 23, 0.8);
+    backdrop-filter: blur(12px);
+    border-color: rgba(37, 99, 235, 0.2);
+}
+
+/* Custom Gradients */
+.text-gradient-brand {
+    background: linear-gradient(135deg, #0ea5e9 0%, #2563eb 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+/* Glow Effects */
+.glow-brand {
+    box-shadow: 0 0 20px rgba(37, 99, 235, 0.2);
+}
+
+/* FAQ Animation */
+.faq-content {
+    transition: max-height 0.3s ease-out, padding 0.3s ease;
+}
+
+.faq-toggle.active svg {
+    transform: rotate(180deg);
+}
+
+/* Mobile Menu Adjustments */
+@media (max-width: 768px) {
+    .reveal {
+        transition-duration: 0.5s;
+    }
+}

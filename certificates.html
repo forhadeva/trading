@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Certificates | Fundifys</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Google Fonts: Outfit -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Outfit', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            DEFAULT: '#2563eb', // Blue
+                            dark: '#1d4ed8',
+                            light: '#3b82f6'
+                        },
+                        dark: {
+                            DEFAULT: '#020617', // Main UI background
+                            card: '#0f172a',    // Card background
+                            lighter: '#1e293b'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Outfit', sans-serif;
+            background-color: theme('colors.dark.DEFAULT');
+            color: white;
+        }
+
+        /* Custom Scrollbar for the sidebar */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: rgba(15, 23, 42, 0.5);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+    </style>
+</head>
+
+<body class="bg-dark text-white font-sans antialiased h-screen flex overflow-hidden selection:bg-brand selection:text-white">
+
+    <!-- Mobile Sidebar Overlay -->
+    <div id="sidebarOverlay" class="fixed inset-0 bg-black/50 backdrop-blur-sm z-40 hidden lg:hidden" onclick="toggleSidebar()"></div>
+
+    <!-- Sidebar -->
+    <aside id="sidebar" class="fixed lg:static inset-y-0 left-0 z-50 w-72 bg-dark-card border-r border-white/5 flex flex-col transform -translate-x-full lg:translate-x-0 transition-transform duration-300 shadow-2xl lg:shadow-none">
+        
+                <!-- Logo -->
+        <div class="h-20 flex items-center px-8 border-b border-white/5 shrink-0">
+            <a href="index.html" class="flex items-center gap-3 group">
+                <img src="assest/logo.jpeg" alt="Fundifys Logo" class="w-8 h-8 rounded-lg group-hover:scale-110 transition-transform shadow-lg shadow-brand/20">
+                <span class="text-xl font-bold tracking-wide text-white">Fundifys</span>
+            </a>
+            <button onclick="toggleSidebar()" class="lg:hidden ml-auto text-gray-400 hover:text-white transition-colors">
+                <i class="fa-solid fa-xmark text-xl"></i>
+            </button>
+        </div>
+
+        <!-- Navigation Links -->
+        <nav class="flex-1 overflow-y-auto py-6 px-4 space-y-1.5 modern-scroll">
+            <a href="dashboard.html" class="flex items-center gap-3 px-4 py-3 rounded-xl text-gray-400 hover:text-white hover:bg-white/5 font-medium transition-colors">
+                <i class="fa-solid fa-chart-line w-5 text-center"></i> Dashboard
+            </a>
+            <a href="my-accounts.html" class="flex items-center gap-3 px-4 py-3 rounded-xl text-gray-400 hover:text-white hover:bg-white/5 font-medium transition-colors">
+                <i class="fa-solid fa-wallet w-5 text-center"></i> My Accounts
+            </a>
+            <a href="trading-analytics.html" class="flex items-center gap-3 px-4 py-3 rounded-xl text-gray-400 hover:text-white hover:bg-white/5 font-medium transition-colors">
+                <i class="fa-solid fa-chart-pie w-5 text-center"></i> Trading Analytics
+            </a>
+            <a href="active-trades.html" class="flex items-center gap-3 px-4 py-3 rounded-xl text-gray-400 hover:text-white hover:bg-white/5 font-medium transition-colors">
+                <i class="fa-solid fa-bolt w-5 text-center"></i> Active Trades
+            </a>
+            <a href="trade-history.html" class="flex items-center gap-3 px-4 py-3 rounded-xl text-gray-400 hover:text-white hover:bg-white/5 font-medium transition-colors">
+                <i class="fa-solid fa-clock-rotate-left w-5 text-center"></i> Trade History
+            </a>
+            <a href="risk-monitor.html" class="flex items-center gap-3 px-4 py-3 rounded-xl text-gray-400 hover:text-white hover:bg-white/5 font-medium transition-colors">
+                <i class="fa-solid fa-shield-halved w-5 text-center"></i> Risk Monitor
+            </a>
+            <a href="payouts.html" class="flex items-center gap-3 px-4 py-3 rounded-xl text-gray-400 hover:text-white hover:bg-white/5 font-medium transition-colors">
+                <i class="fa-solid fa-money-bill-transfer w-5 text-center"></i> Payouts
+            </a>
+            <a href="certificates.html" class="flex items-center gap-3 px-4 py-3 rounded-xl bg-brand/10 text-brand font-medium border border-brand/20 transition-colors">
+                <i class="fa-solid fa-certificate w-5 text-center"></i> Certificates
+            </a>
+
+            <div class="pt-4 pb-2">
+                <p class="px-4 text-[10px] font-bold text-gray-500 uppercase tracking-widest">Support & Settings</p>
+            </div>
+
+            <a href="help-center.html" class="flex items-center gap-3 px-4 py-3 rounded-xl text-gray-400 hover:text-white hover:bg-white/5 font-medium transition-colors">
+                <i class="fa-solid fa-circle-question w-5 text-center"></i> Help Center
+            </a>
+            <a href="profile.html" class="flex items-center gap-3 px-4 py-3 rounded-xl text-gray-400 hover:text-white hover:bg-white/5 font-medium transition-colors">
+                <i class="fa-solid fa-user-gear w-5 text-center"></i> Profile Settings
+            </a>
+        </nav>
+
+        <!-- User/Logout Area -->
+        <div class="p-4 border-t border-white/5 shrink-0">
+            <a href="login.html" class="flex items-center gap-3 px-4 py-3 rounded-xl text-gray-400 hover:text-red-400 hover:bg-red-400/10 font-medium transition-colors w-full">
+                <i class="fa-solid fa-arrow-right-from-bracket w-5 text-center"></i> Logout
+            </a>
+        </div>
+    </aside>
+
+    <!-- Main Content Wrapper -->
+    <main class="flex-1 flex flex-col h-full overflow-hidden relative">
+        <!-- Top Header -->
+        <header class="h-20 border-b border-white/5 flex items-center justify-between px-6 lg:px-10 shrink-0 bg-dark/80 backdrop-blur-md z-30">
+            <div class="flex items-center gap-4">
+                <button onclick="toggleSidebar()" class="lg:hidden text-gray-400 hover:text-white transition-colors">
+                    <i class="fa-solid fa-bars text-xl"></i>
+                </button>
+                <h1 class="text-xl font-bold hidden sm:block">Certificates</h1>
+            </div>
+
+            <div class="flex items-center gap-6">
+                <!-- Dropdown for Account Selection -->
+                <div class="hidden md:flex relative" x-data="{ accOpen: false }">
+                    <button @click="accOpen = !accOpen" @click.outside="accOpen = false" class="flex items-center gap-3 bg-white/5 border border-white/10 hover:border-brand/50 rounded-xl px-4 py-2 transition-colors">
+                        <div class="w-8 h-8 rounded bg-brand/20 text-brand flex items-center justify-center font-bold text-xs">P1</div>
+                        <div class="text-left">
+                            <p class="text-[10px] text-gray-400 uppercase font-bold tracking-widest leading-none mb-1">Active Account</p>
+                            <p class="text-sm font-bold leading-none">#847294821</p>
+                        </div>
+                        <i class="fa-solid fa-chevron-down text-gray-500 text-xs ml-2 transition-transform duration-300" :class="{'rotate-180': accOpen}"></i>
+                    </button>
+                    <!-- Account Dropdown Menu Placeholder -->
+                    <div x-show="accOpen" class="absolute right-0 top-full mt-2 w-full bg-dark-card border border-white/5 rounded-xl shadow-xl py-2 z-50 text-sm" style="display: none;">
+                        <a href="#" class="block px-4 py-2 hover:bg-white/5 text-brand bg-brand/5">#847294821 (Phase 1)</a>
+                        <a href="#" class="block px-4 py-2 hover:bg-white/5 text-gray-300">#992831122 (Phase 2)</a>
+                    </div>
+                </div>
+
+                <!-- Profile Dropdown -->
+                <div class="relative" x-data="{ profileOpen: false }">
+                    <div @click="profileOpen = !profileOpen" @click.outside="profileOpen = false" class="flex items-center gap-3 cursor-pointer group">
+                        <div class="w-10 h-10 rounded-full bg-brand flex items-center justify-center text-white font-bold border-2 border-dark group-hover:border-brand/50 transition-colors shadow-lg shadow-brand/20">
+                            JD
+                        </div>
+                        <div class="hidden sm:block">
+                            <p class="text-sm font-bold leading-tight">John Doe</p>
+                            <p class="text-xs text-gray-500">Trader</p>
+                        </div>
+                        <i class="fa-solid fa-chevron-down text-gray-500 text-xs hidden sm:block transition-transform duration-300" :class="{'rotate-180': profileOpen}"></i>
+                    </div>
+
+                    <!-- Dropdown Menu -->
+                    <div x-show="profileOpen" 
+                         x-transition:enter="transition ease-out duration-200"
+                         x-transition:enter-start="opacity-0 scale-95 translate-y-2"
+                         x-transition:enter-end="opacity-100 scale-100 translate-y-0"
+                         x-transition:leave="transition ease-in duration-150"
+                         x-transition:leave-start="opacity-100 scale-100 translate-y-0"
+                         x-transition:leave-end="opacity-0 scale-95 translate-y-2"
+                         class="absolute right-0 mt-4 w-56 bg-dark-card border border-white/5 rounded-2xl shadow-2xl py-2 z-50 text-sm font-medium"
+                         style="display: none;">
+                        
+                        <a href="profile.html" class="flex items-center gap-3 px-5 py-3 text-gray-300 hover:text-white hover:bg-white/5 transition-colors">
+                            <i class="fa-regular fa-user w-5 text-center text-gray-400"></i>
+                            Profile Settings
+                        </a>
+                        <a href="help-center.html" class="flex items-center gap-3 px-5 py-3 text-gray-300 hover:text-white hover:bg-white/5 transition-colors">
+                            <i class="fa-regular fa-circle-question w-5 text-center text-gray-400"></i>
+                            Help Center
+                        </a>
+                        <div class="my-1 border-y border-white/5 bg-white/[0.02]"></div>
+                        <a href="login.html" class="flex items-center gap-3 px-5 py-3 text-red-400 hover:text-red-300 hover:bg-red-400/10 transition-colors">
+                            <i class="fa-solid fa-arrow-right-from-bracket w-5 text-center text-red-400/70"></i>
+                            Logout
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Scrollable Content Area -->
+        <div class="flex-1 overflow-y-auto p-4 sm:p-6 lg:p-8 scroll-smooth modern-scroll">
+            <div class="max-w-[1400px] mx-auto space-y-8">
+
+                <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+                    <div>
+                        <h2 class="text-2xl font-bold mb-1">Your Achievements</h2>
+                        <p class="text-gray-400 text-sm">Download and share your verified Fundifys trading certificates.</p>
+                    </div>
+                </div>
+
+                <!-- Certificates Grid -->
+                <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-8">
+                    
+                    <!-- Certificate: Phase 1 -->
+                    <div class="bg-dark-card border border-white/10 rounded-2xl overflow-hidden shadow-xl group">
+                        <!-- Certificate Preview Image Wrapper -->
+                        <div class="relative aspect-[1.4/1] bg-dark-lighter border-b border-white/10 overflow-hidden flex items-center justify-center">
+                            <!-- Placeholder Graphic for Certificate Design -->
+                            <div class="absolute inset-0 bg-gradient-to-br from-dark-lighter to-dark"></div>
+                            <div class="absolute inset-8 border-2 border-brand/20 rounded-xl flex flex-col items-center justify-center text-center p-6 bg-dark/50 backdrop-blur-sm relative z-10 group-hover:scale-105 transition-transform duration-500">
+                                <i class="fa-solid fa-award text-5xl text-gray-400 mb-4 drop-shadow-md"></i>
+                                <h4 class="text-xl font-serif tracking-widest text-white mb-2">CERTIFICATE</h4>
+                                <p class="text-[10px] text-gray-400 uppercase tracking-widest font-bold mb-4">OF ACHIEVEMENT</p>
+                                <p class="text-xs text-brand/80 pb-2 border-b border-white/10 w-full">Phase 1 Completed</p>
+                                <p class="text-[10px] text-gray-500 mt-2">Fundifys Evaluation</p>
+                            </div>
+                            
+                            <!-- Overlay Actions (Hover) -->
+                            <div class="absolute inset-0 bg-brand/90 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col items-center justify-center gap-4 z-20 backdrop-blur-sm">
+                                <button class="px-6 py-2.5 bg-white text-brand font-bold rounded-xl shadow-xl hover:scale-105 transition-transform flex items-center gap-2">
+                                    <i class="fa-solid fa-download"></i> Download PDF
+                                </button>
+                                <button class="px-6 py-2.5 bg-dark text-white font-bold rounded-xl shadow-xl hover:scale-105 transition-transform flex items-center gap-2">
+                                    <i class="fa-solid fa-image"></i> Download PNG
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <!-- Details & Social Share -->
+                        <div class="p-6">
+                            <h3 class="text-lg font-bold mb-1">Phase 1 Passed</h3>
+                            <p class="text-xs text-gray-400 mb-6">Awarded on March 15, 2024</p>
+                            
+                            <div class="flex items-center justify-between border-t border-white/5 pt-4">
+                                <span class="text-xs font-bold text-gray-500 uppercase tracking-widest">Share on</span>
+                                <div class="flex gap-2">
+                                    <button class="w-8 h-8 rounded-full bg-[#1DA1F2]/10 text-[#1DA1F2] hover:bg-[#1DA1F2] hover:text-white transition-colors flex items-center justify-center">
+                                        <i class="fa-brands fa-twitter"></i>
+                                    </button>
+                                    <button class="w-8 h-8 rounded-full bg-[#0A66C2]/10 text-[#0A66C2] hover:bg-[#0A66C2] hover:text-white transition-colors flex items-center justify-center">
+                                        <i class="fa-brands fa-linkedin-in"></i>
+                                    </button>
+                                    <button class="w-8 h-8 rounded-full bg-white/5 text-gray-400 hover:bg-white/20 hover:text-white transition-colors flex items-center justify-center">
+                                        <i class="fa-solid fa-link"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Certificate: Phase 2 -->
+                    <div class="bg-dark-card border border-white/10 rounded-2xl overflow-hidden shadow-xl group">
+                        <div class="relative aspect-[1.4/1] bg-dark-lighter border-b border-white/10 overflow-hidden flex items-center justify-center">
+                            <div class="absolute inset-0 bg-gradient-to-br from-dark-lighter to-dark"></div>
+                            <div class="absolute inset-8 border-2 border-emerald-500/20 rounded-xl flex flex-col items-center justify-center text-center p-6 bg-dark/50 backdrop-blur-sm relative z-10 group-hover:scale-105 transition-transform duration-500">
+                                <i class="fa-solid fa-medal text-5xl text-gray-300 mb-4 drop-shadow-md"></i>
+                                <h4 class="text-xl font-serif tracking-widest text-white mb-2">CERTIFICATE</h4>
+                                <p class="text-[10px] text-gray-400 uppercase tracking-widest font-bold mb-4">OF ACHIEVEMENT</p>
+                                <p class="text-xs text-emerald-500 pb-2 border-b border-white/10 w-full">Phase 2 Completed</p>
+                                <p class="text-[10px] text-gray-500 mt-2">Fundifys Verification</p>
+                            </div>
+                            
+                            <div class="absolute inset-0 bg-emerald-600/90 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col items-center justify-center gap-4 z-20 backdrop-blur-sm">
+                                <button class="px-6 py-2.5 bg-white text-emerald-600 font-bold rounded-xl shadow-xl hover:scale-105 transition-transform flex items-center gap-2">
+                                    <i class="fa-solid fa-download"></i> Download PDF
+                                </button>
+                                <button class="px-6 py-2.5 bg-dark text-white font-bold rounded-xl shadow-xl hover:scale-105 transition-transform flex items-center gap-2">
+                                    <i class="fa-solid fa-image"></i> Download PNG
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div class="p-6">
+                            <h3 class="text-lg font-bold mb-1">Phase 2 Passed</h3>
+                            <p class="text-xs text-gray-400 mb-6">Awarded on April 10, 2024</p>
+                            
+                            <div class="flex items-center justify-between border-t border-white/5 pt-4">
+                                <span class="text-xs font-bold text-gray-500 uppercase tracking-widest">Share on</span>
+                                <div class="flex gap-2">
+                                    <button class="w-8 h-8 rounded-full bg-[#1DA1F2]/10 text-[#1DA1F2] hover:bg-[#1DA1F2] hover:text-white transition-colors flex items-center justify-center">
+                                        <i class="fa-brands fa-twitter"></i>
+                                    </button>
+                                    <button class="w-8 h-8 rounded-full bg-[#0A66C2]/10 text-[#0A66C2] hover:bg-[#0A66C2] hover:text-white transition-colors flex items-center justify-center">
+                                        <i class="fa-brands fa-linkedin-in"></i>
+                                    </button>
+                                    <button class="w-8 h-8 rounded-full bg-white/5 text-gray-400 hover:bg-white/20 hover:text-white transition-colors flex items-center justify-center">
+                                        <i class="fa-solid fa-link"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Certificate: Funded Trader (Premium) -->
+                    <div class="bg-gradient-to-b from-brand/20 to-dark-card border border-brand/50 rounded-2xl overflow-hidden shadow-[0_0_30px_rgba(8,145,178,0.2)] group transform md:-translate-y-2">
+                        <div class="relative aspect-[1.4/1] bg-dark border-b border-brand/30 overflow-hidden flex items-center justify-center">
+                            <!-- Premium Background Effects -->
+                            <div class="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')] opacity-10"></div>
+                            <div class="absolute -top-20 -right-20 w-64 h-64 bg-brand/20 rounded-full blur-3xl"></div>
+                            
+                            <div class="absolute inset-6 border-2 border-brand/40 rounded-xl flex flex-col items-center justify-center text-center p-6 bg-dark/80 backdrop-blur-sm relative z-10 group-hover:scale-105 transition-transform duration-500 shadow-2xl">
+                                <i class="fa-solid fa-trophy text-6xl text-brand mb-4 drop-shadow-[0_0_15px_rgba(8,145,178,0.5)]"></i>
+                                <h4 class="text-2xl font-serif tracking-widest text-white mb-2 font-bold drop-shadow-lg">CERTIFICATE</h4>
+                                <p class="text-[10px] text-brand uppercase tracking-widest font-bold mb-4">OFFICIAL TRADER</p>
+                                <p class="text-sm font-bold text-white pb-2 border-b border-brand/30 w-full mb-2">Funded Status Achieved</p>
+                                <p class="text-xs text-emerald-400 font-bold">$100,000 Account</p>
+                            </div>
+                            
+                            <div class="absolute top-4 right-4 z-10">
+                                <span class="bg-brand text-white text-[10px] font-bold px-3 py-1 rounded-full shadow-lg shadow-brand/50"><i class="fa-solid fa-star text-yellow-300"></i> PREMIUM</span>
+                            </div>
+
+                            <div class="absolute inset-0 bg-dark/90 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col items-center justify-center gap-4 z-20 backdrop-blur-md">
+                                <button class="px-6 py-3 bg-gradient-to-r from-brand to-brand-light text-white font-bold rounded-xl shadow-[0_0_20px_rgba(8,145,178,0.4)] hover:scale-105 transition-transform flex items-center gap-2">
+                                    <i class="fa-solid fa-download"></i> High-Res PDF
+                                </button>
+                                <button class="px-6 py-2.5 bg-white/10 text-white font-bold rounded-xl border border-white/20 hover:bg-white/20 transition-all flex items-center gap-2">
+                                    <i class="fa-solid fa-image"></i> Download Image
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div class="p-6">
+                            <h3 class="text-xl font-bold mb-1 text-white">Funded Trader Status</h3>
+                            <p class="text-xs text-brand mb-6 font-semibold">Awarded on April 15, 2024</p>
+                            
+                            <div class="flex items-center justify-between border-t border-brand/20 pt-4">
+                                <span class="text-xs font-bold text-gray-400 uppercase tracking-widest">Share on</span>
+                                <div class="flex gap-2">
+                                    <button class="w-10 h-10 rounded-full bg-[#1DA1F2]/20 text-[#1DA1F2] border border-[#1DA1F2]/30 hover:bg-[#1DA1F2] hover:text-white transition-all flex items-center justify-center shadow-lg">
+                                        <i class="fa-brands fa-twitter text-lg"></i>
+                                    </button>
+                                    <button class="w-10 h-10 rounded-full bg-[#0A66C2]/20 text-[#0A66C2] border border-[#0A66C2]/30 hover:bg-[#0A66C2] hover:text-white transition-all flex items-center justify-center shadow-lg">
+                                        <i class="fa-brands fa-linkedin-in text-lg"></i>
+                                    </button>
+                                    <button class="w-10 h-10 rounded-full bg-brand/20 text-brand border border-brand/30 hover:bg-brand hover:text-white transition-all flex items-center justify-center shadow-lg">
+                                        <i class="fa-solid fa-link text-lg"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Certificate: First Payout (Locked State Example) -->
+                    <div class="bg-dark-card border border-white/5 rounded-2xl overflow-hidden shadow-lg opacity-60 grayscale hover:grayscale-0 transition-all duration-500 relative">
+                        <div class="absolute inset-0 bg-dark/50 backdrop-blur-[2px] z-30 flex items-center justify-center flex-col gap-4">
+                            <div class="w-16 h-16 rounded-full bg-dark border border-white/10 flex items-center justify-center shadow-2xl">
+                                <i class="fa-solid fa-lock text-gray-500 text-2xl"></i>
+                            </div>
+                            <p class="font-bold text-gray-400">Locked Achievement</p>
+                        </div>
+
+                        <div class="relative aspect-[1.4/1] bg-dark-lighter border-b border-white/5 flex items-center justify-center">
+                            <div class="absolute inset-8 border-2 border-white/10 rounded-xl flex flex-col items-center justify-center text-center p-6 bg-dark/50">
+                                <i class="fa-solid fa-money-bill-transfer text-4xl text-gray-600 mb-4"></i>
+                                <h4 class="text-lg font-serif tracking-widest text-gray-500 mb-2">CERTIFICATE</h4>
+                                <p class="text-xs text-gray-600 pb-2 border-b border-white/5 w-full">First Payout Received</p>
+                            </div>
+                        </div>
+                        
+                        <div class="p-6">
+                            <h3 class="text-lg font-bold mb-1 text-gray-500">First Payout</h3>
+                            <p class="text-xs text-gray-600 mb-0">Reach your first payout to unlock this certificate.</p>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+    </main>
+
+    <script>
+        function toggleSidebar() {
+            const sidebar = document.getElementById('sidebar');
+            const overlay = document.getElementById('sidebarOverlay');
+            if (sidebar.classList.contains('-translate-x-full')) {
+                sidebar.classList.remove('-translate-x-full');
+                overlay.classList.remove('hidden');
+            } else {
+                sidebar.classList.add('-translate-x-full');
+                overlay.classList.add('hidden');
+            }
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us | Fundifys</title>
+    <meta name="description"
+        content="Join the elite Fundifys community. Get funded up to $400k and keep up to 90% of your profits.">
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <!-- AOS Animation Library CSS -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        navy: {
+                            900: '#0f172a',
+                            950: '#020617',
+                        },
+                        brand: {
+                            light: '#0ea5e9',
+                            DEFAULT: '#2563eb',
+                            dark: '#1e3a8a',
+                        },
+                        cyan: {
+                            glow: '#22d3ee',
+                        }
+                    },
+                    fontFamily: {
+                        inter: ['Inter', 'sans-serif'],
+                    },
+                    backgroundImage: {
+                        'brand-gradient': 'linear-gradient(135deg, #0ea5e9 0%, #2563eb 100%)',
+                        'navy-gradient': 'radial-gradient(circle at center, #1e293b 0%, #020617 100%)',
+                    },
+                    animation: {
+                        'marquee': 'marquee 35s linear infinite',
+                    },
+                    keyframes: {
+                        marquee: {
+                            '0%': { transform: 'translateX(0%)' },
+                            '100%': { transform: 'translateX(-50%)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Preloader Styles -->
+    <style>
+        #preloader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: #020617; /* navy-950 */
+            z-index: 99999;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            transition: opacity 0.8s ease, visibility 0.8s;
+        }
+        .loader-logo-container {
+            position: relative;
+            animation: float 3s ease-in-out infinite;
+        }
+        .loader-logo {
+            width: 60px;
+            height: 60px;
+            border-radius: 16px;
+            box-shadow: 0 0 20px rgba(37, 99, 235, 0.3);
+            position: relative;
+            z-index: 2;
+        }
+        .loader-glow {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 90px;
+            height: 90px;
+            background: radial-gradient(circle, rgba(37, 99, 235, 0.4) 0%, transparent 70%);
+            border-radius: 50%;
+            z-index: 1;
+            animation: pulse-glow 2s ease-in-out infinite;
+        }
+        .loader-spinner {
+            margin-top: 30px;
+            width: 30px;
+            height: 30px;
+            border: 3px solid rgba(255, 255, 255, 0.05);
+            border-radius: 50%;
+            border-top-color: #2563eb;
+            animation: spin 1s linear infinite;
+        }
+        .loader-text {
+            margin-top: 20px;
+            font-size: 14px;
+            font-weight: 600;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            color: #2563eb;
+            animation: pulse-text 2s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        @keyframes pulse-glow {
+            0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 0.5; }
+            50% { transform: translate(-50%, -50%) scale(1.2); opacity: 1; }
+        }
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        @keyframes pulse-text {
+            0%, 100% { opacity: 0.5; }
+            50% { opacity: 1; }
+        }
+
+        body.loaded #preloader {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+        body:not(.loaded) {
+            overflow: hidden;
+        }
+    </style>
+
+</head>
+<body class="bg-navy-950 text-gray-100 font-inter antialiased overflow-x-hidden">
+    <!-- Premium Preloader -->
+    <div id="preloader">
+        <div class="loader-logo-container">
+            <div class="loader-glow"></div>
+            <img src="assest/logo.jpeg" alt="Fundifys Logo" class="loader-logo">
+        </div>
+        <div class="loader-spinner"></div>
+        <div class="loader-text">Loading</div>
+    </div>
+
+<header id="main-header" class="fixed top-0 w-full z-50 transition-all duration-300 py-4 px-6 md:px-12">
+        <div
+            class="max-w-7xl mx-auto flex items-center justify-between bg-white/5 backdrop-blur-lg border border-white/10 rounded-2xl px-6 py-3 shadow-2xl">
+            <div class="flex items-center gap-2">
+                <div
+                    class="w-10 h-10 overflow-hidden rounded-lg flex items-center justify-center shadow-lg shadow-brand/20">
+                    <img src="assest/logo.jpeg" alt="Fundifys Logo" class="w-full h-full object-cover">
+                </div>
+                <span class="text-xl font-bold tracking-tighter uppercase hidden sm:block">Fundi<span
+                        class="bg-gradient-to-r from-brand-light to-brand bg-clip-text text-transparent">fys</span></span>
+            </div>
+
+            <nav class="hidden md:flex items-center gap-8">
+                <a href="index.html#rules" class="text-sm font-medium hover:text-brand-light transition-colors">Rules</a>
+                <a href="live-symbols.html" class="text-sm font-medium hover:text-brand-light transition-colors">Symbols</a>
+                <a href="index.html#pricing" class="text-sm font-medium hover:text-brand-light transition-colors">Pricing</a>
+                <a href="about-us.html" class="text-sm font-medium hover:text-brand-light transition-colors">About Us</a>
+                <a href="help-center.html" class="text-sm font-medium hover:text-brand-light transition-colors">FAQ</a>
+            </nav>
+
+            <div class="flex items-center gap-4">
+                <a href="login.html" class="text-sm font-semibold hover:text-brand-light transition-colors">Login</a>
+                <a href="buy-challenge.html"
+                    class="bg-brand hover:bg-brand-light text-white px-6 py-2.5 rounded-xl font-bold text-sm transition-all transform hover:scale-105 shadow-lg shadow-brand/30">Get
+                    Started</a>
+            </div>
+        </div>
+    </header>
+    
+    <main>
+        <!-- Hero Section -->
+        <section class="relative pt-40 pb-20 px-6 overflow-hidden bg-navy-950">
+            <div class="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] bg-brand/10 blur-[120px] rounded-full"></div>
+            <div class="absolute bottom-[-10%] right-[-10%] w-[40%] h-[40%] bg-cyan/5 blur-[120px] rounded-full"></div>
+
+            <div class="max-w-4xl mx-auto text-center relative z-10">
+                <span class="inline-block py-1.5 px-3 rounded-full bg-[#1e293b] border border-white/10 text-xs font-semibold text-[#0ea5e9] tracking-widest uppercase mb-6" data-aos="fade-up" data-aos-delay="200">
+                    The Fundifys Story
+                </span>
+                <h1 class="text-5xl md:text-7xl font-extrabold text-white mb-6 leading-tight tracking-tight" data-aos="fade-up" data-aos-delay="400">
+                    About Us &mdash; <span class="bg-gradient-to-r from-brand-light to-brand bg-clip-text text-transparent">Fundify</span>
+                </h1>
+                <p class="text-lg md:text-xl text-gray-400 mb-10 max-w-2xl mx-auto leading-relaxed" data-aos="fade-up" data-aos-delay="600">
+                    Fundify is a proprietary trading evaluation platform designed to identify disciplined and skilled traders through a structured assessment process. 
+                </p>
+            </div>
+        </section>
+
+        <!-- Content Section -->
+        <section class="py-20 px-6 bg-navy-900 border-t border-white/5 relative z-20">
+            <div class="max-w-4xl mx-auto space-y-16">
+            
+                <!-- Intro block -->
+                <div class="prose prose-invert prose-lg max-w-none text-gray-300" data-aos="fade-up">
+                    <p class="mb-6 leading-relaxed">
+                        Our goal is to provide traders with an environment where they can demonstrate their trading abilities using clearly defined rules and transparent evaluation metrics. We focus on creating a professional ecosystem where traders can access simulated trading challenges that mirror real market conditions.
+                    </p>
+                    <p class="leading-relaxed text-brand-light font-medium bg-brand/10 border-l-4 border-brand-light p-6 rounded-r-2xl">
+                        By completing these evaluations successfully, participants may become eligible to trade using allocated capital under the Fundify model. Fundify is built for traders who value discipline, risk management, and consistency.
+                    </p>
+                </div>
+
+                <!-- Mission -->
+                <div class="bg-navy-950 border border-white/10 rounded-3xl p-8 md:p-12 shadow-2xl relative overflow-hidden group" data-aos="zoom-in" data-aos-delay="100">
+                    <div class="absolute top-0 right-0 w-64 h-64 bg-brand/5 rounded-full blur-3xl pointer-events-none group-hover:bg-brand/10 transition-colors"></div>
+                    <div class="flex items-center gap-4 mb-6 relative z-10">
+                        <div class="w-14 h-14 rounded-2xl bg-brand/10 border border-brand/20 flex items-center justify-center text-brand">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"></path><path d="M2 12h20"></path></svg>
+                        </div>
+                        <h2 class="text-3xl font-extrabold text-white">Our Mission</h2>
+                    </div>
+                    <div class="relative z-10 text-gray-300 space-y-4">
+                        <p class="leading-relaxed">
+                            Our mission is to create a fair and transparent evaluation system that allows traders around the world to showcase their trading performance in a structured environment. We aim to support traders by providing:
+                        </p>
+                        <ul class="space-y-3 mt-6">
+                            <li class="flex items-center gap-3">
+                                <svg class="w-5 h-5 text-brand shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                                <span>Clear trading objectives</span>
+                            </li>
+                            <li class="flex items-center gap-3">
+                                <svg class="w-5 h-5 text-brand shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                                <span>Defined risk parameters</span>
+                            </li>
+                            <li class="flex items-center gap-3">
+                                <svg class="w-5 h-5 text-brand shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                                <span>Professional trading conditions</span>
+                            </li>
+                            <li class="flex items-center gap-3">
+                                <svg class="w-5 h-5 text-brand shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                                <span>Performance-based progression opportunities</span>
+                            </li>
+                        </ul>
+                        <p class="font-medium text-brand-light mt-6">Fundify focuses on evaluating trading ability, not selling unrealistic expectations.</p>
+                    </div>
+                </div>
+
+                <!-- What We Do & Transparency -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <div class="bg-navy-950 border border-white/5 rounded-3xl p-8 hover:border-white/10 transition-colors" data-aos="fade-up" data-aos-delay="200">
+                        <h3 class="text-2xl font-bold text-white mb-4">What We Do</h3>
+                        <p class="text-gray-400 leading-relaxed mb-4">
+                            Fundify provides simulated trading challenges designed to measure a trader's ability to manage risk and achieve performance objectives under specific rules.
+                        </p>
+                        <p class="text-gray-400 leading-relaxed mb-4">
+                            Participants begin by selecting an evaluation program with defined parameters such as Profit targets, Maximum drawdown limits, Daily risk limits, and Minimum trading activity.
+                        </p>
+                        <p class="text-gray-400 leading-relaxed">
+                            Traders who successfully meet the evaluation requirements may become eligible to participate in the Fundify trader program. All trading activity within the evaluation phase occurs in a simulated environment designed to replicate real market conditions.
+                        </p>
+                    </div>
+                    
+                    <div class="bg-navy-950 border border-white/5 rounded-3xl p-8 hover:border-white/10 transition-colors" data-aos="fade-up" data-aos-delay="300">
+                        <h3 class="text-2xl font-bold text-white mb-4">Transparency & Fair Rules</h3>
+                        <p class="text-gray-400 leading-relaxed mb-6">
+                            At Fundify, transparency is a core principle. All program rules, trading objectives, and risk limits are clearly defined before participation.
+                        </p>
+                        <p class="text-gray-400 leading-relaxed">
+                            Our platform ensures that every trader operates under the same conditions, allowing performance to be measured fairly and consistently.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Global Community & Vision -->
+                <div class="bg-gradient-to-br from-navy-950 to-navy-900 border border-white/5 rounded-3xl p-8 md:p-12" data-aos="fade-up" data-aos-delay="400">
+                    <div class="grid md:grid-cols-2 gap-12">
+                        <div>
+                            <div class="flex items-center gap-3 mb-4">
+                                <div class="w-10 h-10 rounded-xl bg-cyan-glow/10 flex items-center justify-center text-cyan-glow">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+                                </div>
+                                <h3 class="text-xl font-bold text-white">Global Community</h3>
+                            </div>
+                            <p class="text-gray-400 leading-relaxed">
+                                Fundify welcomes traders from around the world who wish to test their strategies within a structured evaluation environment. Our platform is designed to support traders at different experience levels who are committed to improving their trading performance and following professional risk management practices.
+                            </p>
+                        </div>
+                        <div>
+                            <div class="flex items-center gap-3 mb-4">
+                                <div class="w-10 h-10 rounded-xl bg-brand/10 flex items-center justify-center text-brand">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+                                </div>
+                                <h3 class="text-xl font-bold text-white">Our Vision</h3>
+                            </div>
+                            <p class="text-gray-400 leading-relaxed">
+                                Our long-term vision is to build a trusted proprietary trading evaluation platform that promotes transparency, professionalism, and responsible trading practices within the global trading community. Fundify strives to create opportunities for traders to demonstrate their abilities in a structured and fair environment.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Important Notice -->
+                <div class="border border-red-500/30 bg-red-500/5 rounded-2xl p-6 flex flex-col sm:flex-row items-start gap-4" data-aos="flip-up" data-aos-delay="500">
+                    <div class="shrink-0 w-12 h-12 bg-red-500/20 rounded-xl flex items-center justify-center text-red-500">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+                        </svg>
+                    </div>
+                    <div>
+                        <h4 class="text-red-400 font-bold mb-2">Important Notice</h4>
+                        <p class="text-gray-400 text-sm leading-relaxed">
+                            Fundify does not provide financial advice, investment services, or portfolio management. All programs offered by Fundify are designed for trading skill evaluation purposes. Any capital allocation opportunities are subject to meeting the program requirements and complying with the platform's rules and policies.
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+    </main>
+
+<footer class="bg-navy-950 py-20 px-6 border-t border-white/5">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-12">
+            <div class="col-span-1 md:col-span-2">
+                <div class="flex items-center gap-2 mb-6">
+                    <div class="w-8 h-8 overflow-hidden rounded-lg flex items-center justify-center">
+                        <img src="assest/logo.jpeg" alt="Fundifys Logo" class="w-full h-full object-cover">
+                    </div>
+                    <span class="text-lg font-bold tracking-tighter uppercase">Fundi<span
+                            class="bg-gradient-to-r from-brand-light to-brand bg-clip-text text-transparent">fys</span></span>
+                </div>
+                <p class="text-gray-500 max-w-sm mb-8">Empowering traders worldwide with premium funding solutions and
+                    state-of-the-art trading infrastructure.</p>
+                <div class="flex gap-4">
+                    <a href="#"
+                        class="w-10 h-10 bg-white/5 rounded-full flex items-center justify-center hover:bg-brand/20 transition-all"><svg
+                            class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                            <path
+                                d="M24 4.557c-.883.392-1.832.656-2.828.775 1.017-.609 1.798-1.574 2.165-2.724-.951.564-2.005.974-3.127 1.195-.897-.957-2.178-1.555-3.594-1.555-3.179 0-5.515 2.966-4.797 6.045-4.091-.205-7.719-2.165-10.148-5.144-1.29 2.213-.669 5.108 1.523 6.574-.806-.026-1.566-.247-2.229-.616-.054 2.281 1.581 4.415 3.949 4.89-.693.188-1.452.232-2.224.084.626 1.956 2.444 3.379 4.6 3.419-2.07 1.623-4.678 2.348-7.29 2.04 2.179 1.397 4.768 2.212 7.548 2.212 9.142 0 14.307-7.721 13.995-14.646.962-.695 1.797-1.562 2.457-2.549z" />
+                        </svg></a>
+                    <a href="#"
+                        class="w-10 h-10 bg-white/5 rounded-full flex items-center justify-center hover:bg-brand/20 transition-all"><svg
+                            class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                            <path
+                                d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.441 1.441 1.441c.795 0 1.439-.645 1.439-1.441s-.644-1.44-1.439-1.44z" />
+                        </svg></a>
+                </div>
+            </div>
+            <div>
+                <h4 class="font-bold mb-6">Explore</h4>
+                <ul class="space-y-4 text-gray-500 text-sm">
+                    <li><a href="#" class="hover:text-brand transition-colors">Fundifys Club</a></li>
+                    <li><a href="#" class="hover:text-brand transition-colors">Affiliate Program</a></li>
+                    <li><a href="#" class="hover:text-brand transition-colors">Leaderboard</a></li>
+                    <li><a href="#" class="hover:text-brand transition-colors">News</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="font-bold mb-6">Support</h4>
+                <ul class="space-y-4 text-gray-500 text-sm">
+                    <li><a href="help-center.html" class="hover:text-brand transition-colors">Help Center</a></li>
+                    <li><a href="help-center.html#violations" class="hover:text-brand transition-colors">Contact Us</a></li>
+                    <li><a href="#" class="hover:text-brand transition-colors">Discord Community</a></li>
+                    <li><a href="#" class="hover:text-brand transition-colors">Status</a></li>
+                </ul>
+            </div>
+        </div>
+        <div
+            class="max-w-7xl mx-auto border-t border-white/5 mt-16 pt-8 flex flex-col md:flex-row justify-between gap-4">
+            <p class="text-xs text-gray-600">&copy; 2026 Fundifys. All rights reserved.</p>
+            <div class="flex gap-6">
+                <a href="#" class="text-xs text-gray-600 hover:text-white transition-colors">Terms of Service</a>
+                <a href="#" class="text-xs text-gray-600 hover:text-white transition-colors">Privacy Policy</a>
+            </div>
+        </div>
+
+        <div class="max-w-7xl mx-auto border-t border-white/5 mt-8 pt-8 pb-12 footer-bottom-section">
+            <div class="flex flex-col gap-6">
+                <div class="flex items-center gap-2">
+                    <span class="text-[10px] font-bold uppercase tracking-widest text-white">Payment Methods</span>
+                    <span class="text-[10px] text-gray-500">• Secured by Stripe</span>
+                </div>
+                <div class="flex flex-wrap gap-4 items-center">
+                    <!-- Fiat Icons -->
+                    <div
+                        class="h-8 px-3 bg-white/5 rounded-lg flex items-center justify-center border border-white/5 hover:border-white/20 transition-all group">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/b/ba/Stripe_Logo%2C_revised_2016.svg"
+                            alt="Stripe"
+                            class="h-3.5 w-auto opacity-40 group-hover:opacity-100 transition-opacity invert brightness-200">
+                    </div>
+                    <div
+                        class="h-8 px-3 bg-white/5 rounded-lg flex items-center justify-center border border-white/5 hover:border-white/20 transition-all group">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/5/5e/Visa_Inc._logo.svg" alt="Visa"
+                            class="h-2.5 w-auto opacity-40 group-hover:opacity-100 transition-opacity invert brightness-200">
+                    </div>
+                    <div
+                        class="h-8 px-3 bg-white/5 rounded-lg flex items-center justify-center border border-white/5 hover:border-white/20 transition-all group">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/2/2a/Mastercard-logo.svg"
+                            alt="Mastercard" class="h-4 w-auto opacity-40 group-hover:opacity-100 transition-opacity">
+                    </div>
+                    <div
+                        class="h-8 px-3 bg-white/5 rounded-lg flex items-center justify-center border border-white/5 hover:border-white/20 transition-all group">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/3/30/American_Express_logo.svg"
+                            alt="Amex"
+                            class="h-4 w-auto opacity-40 group-hover:opacity-100 transition-opacity invert brightness-200">
+                    </div>
+
+                    <div class="w-px h-6 bg-white/10 mx-2"></div>
+
+                    <!-- Crypto Icons -->
+                    <div
+                        class="h-8 w-8 bg-white/5 rounded-lg flex items-center justify-center border border-white/5 hover:border-brand/40 transition-all group">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/4/46/Bitcoin.svg" alt="BTC"
+                            class="h-5 w-auto grayscale group-hover:grayscale-0 transition-all opacity-40 group-hover:opacity-100">
+                    </div>
+                    <div
+                        class="h-8 w-8 bg-white/5 rounded-lg flex items-center justify-center border border-white/5 hover:border-brand/40 transition-all group">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/0/05/Ethereum_logo_2014.svg" alt="ETH"
+                            class="h-5 w-auto grayscale group-hover:grayscale-0 transition-all opacity-40 group-hover:opacity-100">
+                    </div>
+                    <div
+                        class="h-8 w-8 bg-white/5 rounded-lg flex items-center justify-center border border-white/5 hover:border-brand/40 transition-all group">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/a/a4/Tether_Logo.svg" alt="USDT"
+                            class="h-5 w-auto grayscale group-hover:grayscale-0 transition-all opacity-40 group-hover:opacity-100">
+                    </div>
+                    <div
+                        class="h-8 w-8 bg-white/5 rounded-lg flex items-center justify-center border border-white/5 hover:border-brand/40 transition-all group">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/c/cb/Binance_logo.svg" alt="BNB"
+                            class="h-5 w-auto grayscale group-hover:grayscale-0 transition-all opacity-40 group-hover:opacity-100">
+                    </div>
+                    <div
+                        class="h-8 w-8 bg-white/5 rounded-lg flex items-center justify-center border border-white/5 hover:border-brand/40 transition-all group">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/0/01/Litecoin_Logo.svg" alt="LTC"
+                            class="h-5 w-auto grayscale group-hover:grayscale-0 transition-all opacity-40 group-hover:opacity-100">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+<script src="script.js"></script>
+    <script src="chat-user.js"></script>
+
+    <!-- AOS Animation Script -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({
+            duration: 800,
+            once: true,
+            offset: 100,
+        });
+    </script>
+
+    <!-- Preloader Script -->
+    <script>
+        window.addEventListener('load', function() {
+            setTimeout(function() {
+                document.body.classList.add('loaded');
+                // Optional: Re-trigger AOS animations if needed
+                if(typeof AOS !== 'undefined') {
+                    setTimeout(() => AOS.refreshHard(), 100);
+                }
+            }, 150); // Small delay to let animations look smooth
+        });
+    </script>
+
+</body>
+
+</html>

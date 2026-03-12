@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel - KYC | Fundifys</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Outfit -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <!-- Alpine.js -->
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Outfit', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            DEFAULT: '#2563eb', // Blue
+                            dark: '#1d4ed8',
+                            light: '#3b82f6'
+                        },
+                        dark: {
+                            DEFAULT: '#020617', // Main UI background
+                            card: '#0f172a',    // Card background
+                            lighter: '#1e293b'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            font-family: 'Outfit', sans-serif;
+            background-color: theme('colors.dark.DEFAULT');
+            color: white;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: rgba(15, 23, 42, 0.5); 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.1); 
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(255, 255, 255, 0.2); 
+        }
+        
+        .modern-scroll::-webkit-scrollbar {
+            height: 4px;
+        }
+    </style>
+</head>
+
+<body class="flex h-screen overflow-hidden bg-dark text-sm">
+
+    <!-- Sidebar Overlay (Mobile) -->
+    <div id="sidebarOverlay" class="fixed inset-0 bg-black/60 z-40 hidden lg:hidden backdrop-blur-sm transition-opacity" onclick="toggleSidebar()"></div>
+
+    <!-- Sidebar -->
+    <aside id="sidebar" class="fixed lg:static inset-y-0 left-0 z-50 w-72 bg-[#051111] border-r border-[#152e2e] transform -translate-x-full lg:translate-x-0 transition-transform duration-300 ease-in-out flex flex-col h-full overflow-y-auto modern-scroll">
+        <!-- Logo Area -->
+        <div class="h-20 flex items-center px-8 shrink-0 justify-between lg:justify-start">
+            <a href="index.html" class="flex items-center gap-3 group">
+                <img src="assest/logo.jpeg" alt="Fundifys Logo" class="w-8 h-8 rounded-lg group-hover:scale-110 transition-transform">
+                <span class="text-xl font-bold tracking-wide">Fundifys</span>
+                <span class="bg-brand/20 text-brand text-[10px] font-bold px-2 py-0.5 rounded ml-1">ADMIN</span>
+            </a>
+            <button onclick="toggleSidebar()" class="lg:hidden text-gray-400 hover:text-white">
+                <i class="fa-solid fa-xmark text-xl"></i>
+            </button>
+        </div>
+
+        <!-- Navigation Links -->
+        <nav class="flex-1 py-6 px-4 space-y-1.5 flex flex-col">
+            
+            <div class="pt-2 pb-2">
+                <p class="px-4 text-[10px] font-bold text-gray-500 uppercase tracking-widest">User Management</p>
+            </div>
+
+            <a href="admin-users.html" class="flex items-center gap-3 px-4 py-3 rounded-xl text-gray-400 hover:text-emerald-400 font-medium transition-colors">
+                <i class="fa-solid fa-users w-5 text-center"></i>
+                Users
+            </a>
+
+            <a href="admin.html" class="flex items-center gap-3 px-4 py-3 rounded-xl text-gray-400 hover:text-emerald-400 font-medium transition-colors">
+                <i class="fa-solid fa-file-invoice w-5 text-center"></i>
+                Orders
+            </a>
+
+            <a href="admin-referrals.html" class="flex items-center gap-3 px-4 py-3 rounded-xl text-gray-400 hover:text-emerald-400 font-medium transition-colors">
+                <i class="fa-solid fa-users-viewfinder w-5 text-center"></i>
+                Referrals
+            </a>
+
+            <a href="admin-kyc.html" class="flex items-center gap-3 px-4 py-3 rounded-xl bg-gradient-to-r from-blue-500/20 to-indigo-500/20 text-white font-medium border-l-4 border-blue-500 transition-colors shadow-lg">
+                <i class="fa-solid fa-shield-halved w-5 text-center"></i>
+                KYC
+                <i class="fa-solid fa-chevron-right ml-auto text-[10px]"></i>
+            </a>
+
+            <a href="admin-certificates.html" class="flex items-center gap-3 px-4 py-3 rounded-xl text-gray-400 hover:text-emerald-400 font-medium transition-colors">
+                <i class="fa-solid fa-file-contract w-5 text-center"></i>
+                Certificates
+            </a>
+
+            <a href="admin-withdraw.html" class="flex items-center gap-3 px-4 py-3 rounded-xl text-gray-400 hover:text-emerald-400 font-medium transition-colors">
+                <i class="fa-solid fa-money-bill-transfer w-5 text-center"></i>
+                Withdraw
+            </a>
+
+            <div class="pt-6 pb-2">
+                <p class="px-4 text-[10px] font-bold text-gray-500 uppercase tracking-widest">System</p>
+            </div>
+
+            <a href="admin-container.html" class="flex items-center gap-3 px-4 py-3 rounded-xl text-gray-400 hover:text-emerald-400 font-medium transition-colors">
+                <i class="fa-solid fa-box w-5 text-center"></i>
+                Container
+            </a>
+
+            <a href="admin-livechat.html" class="flex items-center gap-3 px-4 py-3 rounded-xl text-gray-400 hover:text-emerald-400 font-medium transition-colors">
+                <i class="fa-solid fa-regular fa-message w-5 text-center"></i>
+                Live Chat
+            </a>
+
+            <div class="mt-auto pt-8">
+                <a href="login.html" class="flex items-center gap-3 px-4 py-3 rounded-xl text-gray-400 hover:text-red-400 font-medium transition-colors">
+                    <i class="fa-solid fa-arrow-right-from-bracket w-5 text-center"></i>
+                    Logout
+                </a>
+            </div>
+        </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="flex-1 flex flex-col h-full overflow-hidden relative bg-[#10141d]">
+        
+        <!-- Header -->
+        <header class="h-20 border-b border-white/5 flex items-center justify-between px-6 lg:px-10 shrink-0 bg-[#10141d]/80 backdrop-blur-md z-30">
+            <div class="flex items-center gap-4">
+                <button onclick="toggleSidebar()" class="lg:hidden text-gray-400 hover:text-white transition-colors">
+                    <i class="fa-solid fa-bars text-xl"></i>
+                </button>
+                <h1 class="text-xl font-bold tracking-wide">KYC</h1>
+            </div>
+
+            <div class="flex items-center gap-6">
+                 <!-- Profile Dropdown -->
+                 <div class="relative" x-data="{ profileOpen: false }">
+                    <div @click="profileOpen = !profileOpen" @click.outside="profileOpen = false" class="flex items-center gap-3 cursor-pointer group">
+                        <div class="w-10 h-10 rounded-full bg-brand flex items-center justify-center text-white font-bold border-2 border-dark group-hover:border-brand/50 transition-colors shadow-lg shadow-brand/20">
+                            A
+                        </div>
+                        <div class="hidden sm:block">
+                            <p class="text-sm font-bold leading-tight">Admin User</p>
+                            <p class="text-[10px] text-brand uppercase tracking-widest font-bold">Superadmin</p>
+                        </div>
+                        <i class="fa-solid fa-chevron-down text-gray-500 text-xs hidden sm:block transition-transform duration-300" :class="{'rotate-180': profileOpen}"></i>
+                    </div>
+
+                    <!-- Dropdown Menu -->
+                    <div x-show="profileOpen" 
+                         x-transition:enter="transition ease-out duration-200"
+                         x-transition:enter-start="opacity-0 scale-95 translate-y-2"
+                         x-transition:enter-end="opacity-100 scale-100 translate-y-0"
+                         x-transition:leave="transition ease-in duration-150"
+                         x-transition:leave-start="opacity-100 scale-100 translate-y-0"
+                         x-transition:leave-end="opacity-0 scale-95 translate-y-2"
+                         class="absolute right-0 mt-4 w-56 bg-dark-card border border-white/5 rounded-2xl shadow-2xl py-2 z-50 font-medium"
+                         style="display: none;">
+                        
+                        <a href="settings.html" class="flex items-center gap-3 px-5 py-3 text-gray-300 hover:text-white hover:bg-white/5 transition-colors">
+                            <i class="fa-solid fa-gear w-5 text-center text-gray-400"></i> Settings
+                        </a>
+                        <a href="login.html" class="flex items-center gap-3 px-5 py-3 text-red-400 hover:text-red-300 hover:bg-red-400/10 transition-colors border-t border-white/5 mt-1">
+                            <i class="fa-solid fa-arrow-right-from-bracket w-5 text-center"></i> Logout
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        
+        <!-- Scrollable Content Area -->
+        <div class="flex-1 overflow-y-auto p-4 sm:p-6 lg:p-10 scroll-smooth">
+            <div class="space-y-6 max-w-[1400px] mx-auto">
+                
+                <!-- Stats Row -->
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                    <!-- Pending Requests -->
+                    <div class="bg-[#1e293b]/50 backdrop-blur-xl border border-white/5 rounded-2xl p-6 flex flex-col justify-between hover:bg-[#1e293b]/80 hover:shadow-[0_8px_30px_rgba(37,99,235,0.1)] transition-all duration-300 shadow-[0_4px_20px_rgba(0,0,0,0.2)]">
+                        <div class="flex items-start justify-between">
+                            <div>
+                                <p class="text-[10px] font-bold text-gray-400 uppercase tracking-widest mb-1">Pending Requests</p>
+                                <h3 class="text-3xl font-bold text-yellow-500">24</h3>
+                            </div>
+                            <div class="w-10 h-10 rounded-xl bg-yellow-500/10 text-yellow-500 flex items-center justify-center border border-yellow-500/20 text-lg">
+                                <i class="fa-regular fa-clock"></i>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Verified -->
+                    <div class="bg-[#1e293b]/50 backdrop-blur-xl border border-white/5 rounded-2xl p-6 flex flex-col justify-between hover:bg-[#1e293b]/80 hover:shadow-[0_8px_30px_rgba(37,99,235,0.1)] transition-all duration-300 shadow-[0_4px_20px_rgba(0,0,0,0.2)]">
+                        <div class="flex items-start justify-between">
+                            <div>
+                                <p class="text-[10px] font-bold text-gray-400 uppercase tracking-widest mb-1">Verified Users</p>
+                                <h3 class="text-3xl font-bold text-emerald-500">1,245</h3>
+                            </div>
+                            <div class="w-10 h-10 rounded-xl bg-emerald-500/10 text-emerald-500 flex items-center justify-center border border-emerald-500/20 text-lg">
+                                <i class="fa-solid fa-user-check"></i>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Rejected -->
+                    <div class="bg-[#1e293b]/50 backdrop-blur-xl border border-white/5 rounded-2xl p-6 flex flex-col justify-between hover:bg-[#1e293b]/80 hover:shadow-[0_8px_30px_rgba(37,99,235,0.1)] transition-all duration-300 shadow-[0_4px_20px_rgba(0,0,0,0.2)]">
+                        <div class="flex items-start justify-between">
+                            <div>
+                                <p class="text-[10px] font-bold text-gray-400 uppercase tracking-widest mb-1">Rejected</p>
+                                <h3 class="text-3xl font-bold text-rose-500">18</h3>
+                            </div>
+                            <div class="w-10 h-10 rounded-xl bg-rose-500/10 text-rose-500 flex items-center justify-center border border-rose-500/20 text-lg">
+                                <i class="fa-solid fa-user-xmark"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Filters & Table Section -->
+                <div class="bg-[#1e293b]/50 backdrop-blur-xl border border-white/5 rounded-2xl overflow-hidden shadow-[0_8px_30px_rgba(0,0,0,0.3)] mt-8">
+                    
+                    <!-- Top Controls -->
+                    <div class="p-6 border-b border-white/5 space-y-4">
+                        <!-- Search -->
+                        <div class="relative w-full border border-white/10 rounded-xl bg-[#0f172a]/60 overflow-hidden focus-within:border-brand/50 shadow-inner border border-white/5 transition-colors">
+                            <i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-400 text-sm"></i>
+                            <input type="text" placeholder="Search by name, email, or user ID..." class="w-full bg-transparent text-white text-sm pl-10 pr-4 py-3 outline-none">
+                        </div>
+
+                        <!-- Filters -->
+                        <div class="flex flex-wrap items-center justify-between gap-4">
+                            <div class="flex flex-wrap items-center gap-2">
+                                <button class="px-4 py-2 border border-brand text-brand hover:bg-brand hover:text-white rounded-lg text-xs font-bold transition-colors">All Requests</button>
+                                <button class="px-4 py-2 border border-yellow-500/50 text-yellow-500 bg-yellow-500/10 rounded-lg text-xs font-bold transition-colors">Pending</button>
+                                <button class="px-4 py-2 border border-emerald-500/50 text-emerald-500 hover:bg-emerald-500 hover:text-white rounded-lg text-xs font-bold transition-colors">Verified</button>
+                                <button class="px-4 py-2 border border-rose-500/50 text-rose-500 hover:bg-rose-500 hover:text-white rounded-lg text-xs font-bold transition-colors">Rejected</button>
+                            </div>
+
+                            <div class="flex flex-wrap items-center gap-3">
+                                <span class="text-xs text-gray-400 font-bold uppercase tracking-widest hidden sm:inline-block">Sort By:</span>
+                                
+                                <div class="relative bg-[#0f172a]/60 border border-white/5 rounded-lg px-4 py-2 hover:border-brand/30 transition-colors shadow-inner flex items-center gap-3 cursor-pointer min-w-[150px]">
+                                    <select class="appearance-none w-full bg-transparent outline-none text-sm text-gray-300 cursor-pointer">
+                                        <option class="bg-slate-900 text-white">Newest First</option>
+                                        <option class="bg-slate-900 text-white">Oldest First</option>
+                                    </select>
+                                    <i class="fa-solid fa-chevron-down text-[10px] text-gray-400 absolute right-4 pointer-events-none"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Table -->
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left whitespace-nowrap">
+                            <thead>
+                                <tr class="bg-[#1e293b]/60 border-b border-white/5 text-[10px] font-bold text-gray-400 uppercase tracking-widest">
+                                    <th class="px-6 py-4 rounded-tl-xl w-1/3">User Details</th>
+                                    <th class="px-6 py-4">Document Type</th>
+                                    <th class="px-6 py-4">Submitted Date</th>
+                                    <th class="px-6 py-4">Status</th>
+                                    <th class="px-6 py-4 rounded-tr-xl text-right">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-700/50 text-sm">
+                                <!-- Row 1 (Pending) -->
+                                <tr class="hover:bg-slate-700/30 transition-colors">
+                                    <td class="px-6 py-4">
+                                        <div class="flex items-center gap-3">
+                                            <div class="w-10 h-10 rounded-full bg-brand flex items-center justify-center text-white font-bold shrink-0">
+                                                MJ
+                                            </div>
+                                            <div>
+                                                <div class="font-bold text-white mb-1">Michael Johnson</div>
+                                                <div class="text-xs text-gray-400">michael.j@example.com <span class="mx-1">•</span> ID: #USR-7822</div>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td class="px-6 py-4">
+                                        <div class="flex items-center gap-2">
+                                            <i class="fa-regular fa-id-card text-brand"></i>
+                                            <span class="font-medium">National ID</span>
+                                        </div>
+                                    </td>
+                                    <td class="px-6 py-4 text-gray-400">Mar 11, 2026<br><span class="text-xs">08:42 AM</span></td>
+                                    <td class="px-6 py-4"><span class="bg-yellow-500/10 text-yellow-500 border border-yellow-500/20 px-3 flex items-center gap-1.5 w-max py-1 rounded-full text-xs font-bold shadow-lg"><i class="fa-solid fa-circle text-[8px]"></i> Pending Review</span></td>
+                                    <td class="px-6 py-4 text-right">
+                                        <div class="flex justify-end gap-2 text-xs">
+                                            <button class="bg-emerald-500/10 hover:bg-emerald-500 hover:text-white text-emerald-500 border border-emerald-500/20 font-bold px-4 py-2 rounded-lg transition-colors">Approve</button>
+                                            <button class="bg-rose-500/10 hover:bg-rose-500 hover:text-white text-rose-500 border border-rose-500/20 font-bold px-4 py-2 rounded-lg transition-colors">Reject</button>
+                                            <button class="bg-white/5 hover:bg-white/10 text-gray-300 font-bold px-3 py-2 rounded-lg transition-colors"><i class="fa-solid fa-eye"></i> View</button>
+                                        </div>
+                                    </td>
+                                </tr>
+                                
+                                <!-- Row 2 (Verified) -->
+                                <tr class="hover:bg-slate-700/30 transition-colors">
+                                    <td class="px-6 py-4">
+                                        <div class="flex items-center gap-3">
+                                            <div class="w-10 h-10 rounded-full bg-indigo-500 flex items-center justify-center text-white font-bold shrink-0">
+                                                SA
+                                            </div>
+                                            <div>
+                                                <div class="font-bold text-white mb-1">Sarah Anderson</div>
+                                                <div class="text-xs text-gray-400">sarah.a@example.com <span class="mx-1">•</span> ID: #USR-7821</div>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td class="px-6 py-4">
+                                        <div class="flex items-center gap-2">
+                                            <i class="fa-solid fa-passport text-indigo-400"></i>
+                                            <span class="font-medium">Passport</span>
+                                        </div>
+                                    </td>
+                                    <td class="px-6 py-4 text-gray-400">Mar 10, 2026<br><span class="text-xs">14:15 PM</span></td>
+                                    <td class="px-6 py-4"><span class="bg-emerald-500/10 text-emerald-500 border border-emerald-500/20 px-3 flex items-center gap-1.5 w-max py-1 rounded-full text-xs font-bold shadow-lg"><i class="fa-solid fa-circle text-[8px]"></i> Verified</span></td>
+                                    <td class="px-6 py-4 text-right">
+                                        <div class="flex justify-end gap-2 text-xs">
+                                            <button class="bg-white/5 hover:bg-white/10 text-gray-300 font-bold px-3 py-2 rounded-lg transition-colors"><i class="fa-solid fa-eye"></i> View Details</button>
+                                        </div>
+                                    </td>
+                                </tr>
+
+                                <!-- Row 3 (Rejected) -->
+                                <tr class="hover:bg-slate-700/30 transition-colors">
+                                    <td class="px-6 py-4">
+                                        <div class="flex items-center gap-3">
+                                            <div class="w-10 h-10 rounded-full bg-rose-500 flex items-center justify-center text-white font-bold shrink-0">
+                                                DR
+                                            </div>
+                                            <div>
+                                                <div class="font-bold text-white mb-1">David Roberts</div>
+                                                <div class="text-xs text-gray-400">david_r@example.com <span class="mx-1">•</span> ID: #USR-7815</div>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td class="px-6 py-4">
+                                        <div class="flex items-center gap-2">
+                                            <i class="fa-solid fa-car text-rose-400"></i>
+                                            <span class="font-medium">Driver's License</span>
+                                        </div>
+                                    </td>
+                                    <td class="px-6 py-4 text-gray-400">Mar 09, 2026<br><span class="text-xs">09:30 AM</span></td>
+                                    <td class="px-6 py-4">
+                                        <span class="bg-rose-500/10 text-rose-500 border border-rose-500/20 px-3 flex items-center gap-1.5 w-max py-1 rounded-full text-xs font-bold shadow-lg mb-1"><i class="fa-solid fa-circle text-[8px]"></i> Rejected</span>
+                                        <p class="text-[10px] text-gray-500">Reason: Illegible Document</p>
+                                    </td>
+                                    <td class="px-6 py-4 text-right">
+                                        <div class="flex justify-end gap-2 text-xs">
+                                            <button class="bg-white/5 hover:bg-white/10 text-gray-300 font-bold px-3 py-2 rounded-lg transition-colors"><i class="fa-solid fa-eye"></i> View Details</button>
+                                        </div>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+        
+<!-- Live Chat Floating Button -->
+        <button class="fixed bottom-8 right-8 w-14 h-14 bg-dark-card border-2 border-brand rounded-full shadow-[0_0_20px_rgba(37,99,235,0.4)] flex items-center justify-center text-white text-xl hover:scale-110 transition-transform z-50">
+            <i class="fa-solid fa-comment-dots"></i>
+        </button>
+
+    </main>
+
+    <script>
+        function toggleSidebar() {
+            const sidebar = document.getElementById('sidebar');
+            const overlay = document.getElementById('sidebarOverlay');
+            
+            if (sidebar.classList.contains('-translate-x-full')) {
+                // Open
+                sidebar.classList.remove('-translate-x-full');
+                overlay.classList.remove('hidden');
+                setTimeout(() => {
+                    overlay.classList.remove('opacity-0');
+                    overlay.classList.add('opacity-100');
+                }, 10);
+            } else {
+                // Close
+                sidebar.classList.add('-translate-x-full');
+                overlay.classList.remove('opacity-100');
+                overlay.classList.add('opacity-0');
+                setTimeout(() => {
+                    overlay.classList.add('hidden');
+                }, 300);
+            }
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile Settings | Fundifys</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Alpine.js -->
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Google Fonts: Outfit -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Outfit', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            DEFAULT: '#2563eb', // Blue
+                            dark: '#1d4ed8',
+                            light: '#3b82f6'
+                        },
+                        dark: {
+                            DEFAULT: '#020617', // Main UI background
+                            card: '#0f172a',    // Card background
+                            lighter: '#1e293b'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Outfit', sans-serif;
+            background-color: theme('colors.dark.DEFAULT');
+            color: white;
+        }
+
+        /* Custom Scrollbar for the sidebar */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: rgba(15, 23, 42, 0.5);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+    </style>
+</head>
+
+<body class="bg-dark text-white font-sans antialiased h-screen flex overflow-hidden selection:bg-brand selection:text-white">
+
+    <!-- Mobile Sidebar Overlay -->
+    <div id="sidebarOverlay" class="fixed inset-0 bg-black/50 backdrop-blur-sm z-40 hidden lg:hidden" onclick="toggleSidebar()"></div>
+
+    <!-- Sidebar -->
+    <aside id="sidebar" class="fixed lg:static inset-y-0 left-0 z-50 w-72 bg-dark-card border-r border-white/5 flex flex-col transform -translate-x-full lg:translate-x-0 transition-transform duration-300 shadow-2xl lg:shadow-none">
+        
+                <!-- Logo -->
+        <div class="h-20 flex items-center px-8 border-b border-white/5 shrink-0">
+            <a href="index.html" class="flex items-center gap-3 group">
+                <img src="assest/logo.jpeg" alt="Fundifys Logo" class="w-8 h-8 rounded-lg group-hover:scale-110 transition-transform shadow-lg shadow-brand/20">
+                <span class="text-xl font-bold tracking-wide text-white">Fundifys</span>
+            </a>
+            <button onclick="toggleSidebar()" class="lg:hidden ml-auto text-gray-400 hover:text-white transition-colors">
+                <i class="fa-solid fa-xmark text-xl"></i>
+            </button>
+        </div>
+
+        <!-- Navigation Links -->
+        <nav class="flex-1 overflow-y-auto py-6 px-4 space-y-1.5 modern-scroll">
+            <a href="dashboard.html" class="flex items-center gap-3 px-4 py-3 rounded-xl text-gray-400 hover:text-white hover:bg-white/5 font-medium transition-colors">
+                <i class="fa-solid fa-chart-line w-5 text-center"></i> Dashboard
+            </a>
+            <a href="my-accounts.html" class="flex items-center gap-3 px-4 py-3 rounded-xl text-gray-400 hover:text-white hover:bg-white/5 font-medium transition-colors">
+                <i class="fa-solid fa-wallet w-5 text-center"></i> My Accounts
+            </a>
+            <a href="trading-analytics.html" class="flex items-center gap-3 px-4 py-3 rounded-xl text-gray-400 hover:text-white hover:bg-white/5 font-medium transition-colors">
+                <i class="fa-solid fa-chart-pie w-5 text-center"></i> Trading Analytics
+            </a>
+            <a href="active-trades.html" class="flex items-center gap-3 px-4 py-3 rounded-xl text-gray-400 hover:text-white hover:bg-white/5 font-medium transition-colors">
+                <i class="fa-solid fa-bolt w-5 text-center"></i> Active Trades
+            </a>
+            <a href="trade-history.html" class="flex items-center gap-3 px-4 py-3 rounded-xl text-gray-400 hover:text-white hover:bg-white/5 font-medium transition-colors">
+                <i class="fa-solid fa-clock-rotate-left w-5 text-center"></i> Trade History
+            </a>
+            <a href="risk-monitor.html" class="flex items-center gap-3 px-4 py-3 rounded-xl text-gray-400 hover:text-white hover:bg-white/5 font-medium transition-colors">
+                <i class="fa-solid fa-shield-halved w-5 text-center"></i> Risk Monitor
+            </a>
+            <a href="payouts.html" class="flex items-center gap-3 px-4 py-3 rounded-xl text-gray-400 hover:text-white hover:bg-white/5 font-medium transition-colors">
+                <i class="fa-solid fa-money-bill-transfer w-5 text-center"></i> Payouts
+            </a>
+            <a href="certificates.html" class="flex items-center gap-3 px-4 py-3 rounded-xl text-gray-400 hover:text-white hover:bg-white/5 font-medium transition-colors">
+                <i class="fa-solid fa-certificate w-5 text-center"></i> Certificates
+            </a>
+
+            <div class="pt-4 pb-2">
+                <p class="px-4 text-[10px] font-bold text-gray-500 uppercase tracking-widest">Support & Settings</p>
+            </div>
+
+            <a href="help-center.html" class="flex items-center gap-3 px-4 py-3 rounded-xl text-gray-400 hover:text-white hover:bg-white/5 font-medium transition-colors">
+                <i class="fa-solid fa-circle-question w-5 text-center"></i> Help Center
+            </a>
+            <a href="profile.html" class="flex items-center gap-3 px-4 py-3 rounded-xl bg-brand/10 text-brand font-medium border border-brand/20 transition-colors">
+                <i class="fa-solid fa-user-gear w-5 text-center"></i> Profile Settings
+            </a>
+        </nav>
+
+        <!-- User/Logout Area -->
+        <div class="p-4 border-t border-white/5 shrink-0">
+            <a href="login.html" class="flex items-center gap-3 px-4 py-3 rounded-xl text-gray-400 hover:text-red-400 hover:bg-red-400/10 font-medium transition-colors w-full">
+                <i class="fa-solid fa-arrow-right-from-bracket w-5 text-center"></i> Logout
+            </a>
+        </div>
+    </aside>
+
+    <!-- Main Content Wrapper -->
+    <main class="flex-1 flex flex-col h-full overflow-hidden relative">
+        <!-- Top Header for Mobile & Quick Stats -->
+        <header class="h-20 border-b border-white/5 flex items-center justify-between px-6 lg:px-10 shrink-0 bg-dark/80 backdrop-blur-md z-30">
+            <div class="flex items-center gap-4">
+                <button onclick="toggleSidebar()" class="lg:hidden text-gray-400 hover:text-white transition-colors">
+                    <i class="fa-solid fa-bars text-xl"></i>
+                </button>
+                <h1 class="text-xl font-bold hidden sm:block">Settings</h1>
+            </div>
+
+            <div class="flex items-center gap-6">
+                <!-- Dropdown for Account Selection -->
+                <div class="hidden md:flex relative" x-data="{ accOpen: false }">
+                    <button @click="accOpen = !accOpen" @click.outside="accOpen = false" class="flex items-center gap-3 bg-white/5 border border-white/10 hover:border-brand/50 rounded-xl px-4 py-2 transition-colors">
+                        <div class="w-8 h-8 rounded bg-brand/20 text-brand flex items-center justify-center font-bold text-xs">P1</div>
+                        <div class="text-left">
+                            <p class="text-[10px] text-gray-400 uppercase font-bold tracking-widest leading-none mb-1">Active Account</p>
+                            <p class="text-sm font-bold leading-none">#847294821</p>
+                        </div>
+                        <i class="fa-solid fa-chevron-down text-gray-500 text-xs ml-2 transition-transform duration-300" :class="{'rotate-180': accOpen}"></i>
+                    </button>
+                    <!-- Account Dropdown Menu Placeholder -->
+                    <div x-show="accOpen" class="absolute right-0 top-full mt-2 w-full bg-dark-card border border-white/5 rounded-xl shadow-xl py-2 z-50 text-sm" style="display: none;">
+                        <a href="#" class="block px-4 py-2 hover:bg-white/5 text-brand bg-brand/5">#847294821 (Phase 1)</a>
+                        <a href="#" class="block px-4 py-2 hover:bg-white/5 text-gray-300">#992831122 (Phase 2)</a>
+                    </div>
+                </div>
+
+                <!-- Profile Dropdown -->
+                <div class="relative" x-data="{ profileOpen: false }">
+                    <div @click="profileOpen = !profileOpen" @click.outside="profileOpen = false" class="flex items-center gap-3 cursor-pointer group">
+                        <div class="w-10 h-10 rounded-full bg-brand flex items-center justify-center text-white font-bold border-2 border-dark group-hover:border-brand/50 transition-colors shadow-lg shadow-brand/20">
+                            JD
+                        </div>
+                        <div class="hidden sm:block">
+                            <p class="text-sm font-bold leading-tight">John Doe</p>
+                            <p class="text-xs text-gray-500">Trader</p>
+                        </div>
+                        <i class="fa-solid fa-chevron-down text-gray-500 text-xs hidden sm:block transition-transform duration-300" :class="{'rotate-180': profileOpen}"></i>
+                    </div>
+
+                    <!-- Dropdown Menu -->
+                    <div x-show="profileOpen" 
+                         x-transition:enter="transition ease-out duration-200"
+                         x-transition:enter-start="opacity-0 scale-95 translate-y-2"
+                         x-transition:enter-end="opacity-100 scale-100 translate-y-0"
+                         x-transition:leave="transition ease-in duration-150"
+                         x-transition:leave-start="opacity-100 scale-100 translate-y-0"
+                         x-transition:leave-end="opacity-0 scale-95 translate-y-2"
+                         class="absolute right-0 mt-4 w-56 bg-dark-card border border-white/5 rounded-2xl shadow-2xl py-2 z-50 text-sm font-medium"
+                         style="display: none;">
+                        
+                        <a href="profile.html" class="flex items-center gap-3 px-5 py-3 text-gray-300 hover:text-white hover:bg-white/5 transition-colors">
+                            <i class="fa-regular fa-user w-5 text-center text-gray-400"></i>
+                            Profile Settings
+                        </a>
+                        <a href="help-center.html" class="flex items-center gap-3 px-5 py-3 text-gray-300 hover:text-white hover:bg-white/5 transition-colors">
+                            <i class="fa-regular fa-circle-question w-5 text-center text-gray-400"></i>
+                            Help Center
+                        </a>
+                        <div class="my-1 border-y border-white/5 bg-white/[0.02]"></div>
+                        <a href="login.html" class="flex items-center gap-3 px-5 py-3 text-red-400 hover:text-red-300 hover:bg-red-400/10 transition-colors">
+                            <i class="fa-solid fa-arrow-right-from-bracket w-5 text-center text-red-400/70"></i>
+                            Logout
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Scrollable Content Area -->
+        <div class="flex-1 overflow-y-auto p-4 sm:p-6 lg:p-8 scroll-smooth modern-scroll" x-data="{ activeTab: 'profile' }">
+            <div class="max-w-[1200px] mx-auto space-y-8">
+
+                <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+                    <div>
+                        <h2 class="text-2xl font-bold mb-1">Profile & Settings</h2>
+                        <p class="text-gray-400 text-sm">Manage your personal information, security, and account preferences.</p>
+                    </div>
+                </div>
+
+                <!-- Profile Layout -->
+                <div class="grid grid-cols-1 lg:grid-cols-4 gap-8">
+                    
+                    <!-- Sidebar Navigation for Settings -->
+                    <div class="lg:col-span-1 space-y-2">
+                        <button @click="activeTab = 'profile'" :class="{'bg-brand/10 text-brand border-brand/20': activeTab === 'profile', 'bg-dark-card border-white/5 text-gray-400 hover:text-white hover:bg-white/5': activeTab !== 'profile'}" class="w-full text-left px-5 py-3.5 rounded-xl border font-bold text-sm transition-all flex items-center gap-3">
+                            <i class="fa-solid fa-user-astronaut w-5 text-center"></i> Personal Info
+                        </button>
+                        <button @click="activeTab = 'security'" :class="{'bg-brand/10 text-brand border-brand/20': activeTab === 'security', 'bg-dark-card border-white/5 text-gray-400 hover:text-white hover:bg-white/5': activeTab !== 'security'}" class="w-full text-left px-5 py-3.5 rounded-xl border font-bold text-sm transition-all flex items-center gap-3">
+                            <i class="fa-solid fa-shield-halved w-5 text-center"></i> Security & Password
+                        </button>
+                        <button @click="activeTab = 'billing'" :class="{'bg-brand/10 text-brand border-brand/20': activeTab === 'billing', 'bg-dark-card border-white/5 text-gray-400 hover:text-white hover:bg-white/5': activeTab !== 'billing'}" class="w-full text-left px-5 py-3.5 rounded-xl border font-bold text-sm transition-all flex items-center gap-3">
+                            <i class="fa-solid fa-file-invoice-dollar w-5 text-center"></i> Billing History
+                        </button>
+                        <button @click="activeTab = 'kyc'" :class="{'bg-brand/10 text-brand border-brand/20': activeTab === 'kyc', 'bg-dark-card border-white/5 text-gray-400 hover:text-white hover:bg-white/5': activeTab !== 'kyc'}" class="w-full text-left px-5 py-3.5 rounded-xl border font-bold text-sm transition-all flex items-center gap-3 justify-between group">
+                            <div class="flex items-center gap-3">
+                                <i class="fa-solid fa-id-card w-5 text-center"></i> KYC Verification
+                            </div>
+                            <i class="fa-solid fa-circle-check text-emerald-500"></i>
+                        </button>
+                    </div>
+
+                    <!-- Main Content Area -->
+                    <div class="lg:col-span-3">
+                        
+                        <!-- TAB: Personal Info -->
+                        <div x-show="activeTab === 'profile'" class="space-y-6" x-transition.opacity.duration.300ms>
+                            
+                            <!-- Profile Header Box -->
+                            <div class="bg-dark-card border border-white/10 rounded-2xl p-6 shadow-xl flex flex-col sm:flex-row items-center gap-6 relative overflow-hidden">
+                                <div class="absolute inset-0 bg-gradient-to-r from-brand/5 to-transparent pointer-events-none"></div>
+                                <div class="relative z-10 w-24 h-24 rounded-full bg-brand flex items-center justify-center text-white text-3xl font-bold shadow-[0_0_15px_rgba(8,145,178,0.4)] border-2 border-white/10 shrink-0">JD</div>
+                                <div class="relative z-10 text-center sm:text-left flex-1">
+                                    <h3 class="text-xl font-bold mb-1">John Doe</h3>
+                                    <p class="text-gray-400 text-sm mb-3">Joined January 2024</p>
+                                    <div class="flex flex-wrap gap-2 justify-center sm:justify-start">
+                                        <button class="px-4 py-2 bg-white/5 hover:bg-white/10 border border-white/10 rounded-lg text-xs font-bold transition-colors">Change Avatar</button>
+                                        <button class="px-4 py-2 text-red-400 hover:bg-red-400/10 rounded-lg text-xs font-bold transition-colors">Remove</button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Details Form -->
+                            <div class="bg-dark-card border border-white/10 rounded-2xl p-6 shadow-xl relative overflow-hidden">
+                                <h3 class="text-lg font-bold mb-6 flex items-center gap-2">Personal Details</h3>
+                                <form class="space-y-6 relative z-10">
+                                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                                        <div>
+                                            <label class="block text-xs text-gray-400 font-bold uppercase tracking-wider mb-2">First Name</label>
+                                            <input type="text" value="John" class="w-full bg-dark border border-white/10 rounded-xl px-4 py-3 text-white outline-none focus:border-brand/50 transition-colors">
+                                        </div>
+                                        <div>
+                                            <label class="block text-xs text-gray-400 font-bold uppercase tracking-wider mb-2">Last Name</label>
+                                            <input type="text" value="Doe" class="w-full bg-dark border border-white/10 rounded-xl px-4 py-3 text-white outline-none focus:border-brand/50 transition-colors">
+                                        </div>
+                                        <div class="sm:col-span-2">
+                                            <label class="block text-xs text-gray-400 font-bold uppercase tracking-wider mb-2">Email Address</label>
+                                            <input type="email" value="john.doe@example.com" class="w-full bg-dark border border-white/10 rounded-xl px-4 py-3 text-white outline-none focus:border-brand/50 transition-colors">
+                                        </div>
+                                        <div>
+                                            <label class="block text-xs text-gray-400 font-bold uppercase tracking-wider mb-2">Phone</label>
+                                            <input type="text" value="+1 234 567 8900" class="w-full bg-dark border border-white/10 rounded-xl px-4 py-3 text-white outline-none focus:border-brand/50 transition-colors">
+                                        </div>
+                                        <div>
+                                            <label class="block text-xs text-gray-400 font-bold uppercase tracking-wider mb-2">Country</label>
+                                            <select class="w-full appearance-none bg-dark border border-white/10 rounded-xl px-4 py-3 text-white outline-none focus:border-brand/50 transition-colors">
+                                                <option>United States</option>
+                                                <option>United Kingdom</option>
+                                                <option>Canada</option>
+                                                <option>Australia</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="pt-4 flex justify-end">
+                                       <button type="button" class="bg-brand hover:bg-brand-light text-white font-bold py-3 px-6 rounded-xl transition-all shadow-lg flex items-center gap-2 text-sm">
+                                            <i class="fa-solid fa-cloud-arrow-up"></i> Save Changes
+                                        </button>
+                                    </div>
+                                </form>
+                                 <div class="absolute -right-20 -bottom-20 w-64 h-64 bg-brand/5 rounded-full blur-3xl pointer-events-none"></div>
+                            </div>
+                        </div>
+
+                        <!-- TAB: Security -->
+                        <div x-show="activeTab === 'security'" class="space-y-6" style="display: none;" x-transition.opacity.duration.300ms>
+                            <div class="bg-dark-card border border-white/10 rounded-2xl p-6 shadow-xl">
+                                <h3 class="text-lg font-bold mb-6">Change Password</h3>
+                                <form class="space-y-6 max-w-md">
+                                    <div>
+                                        <label class="block text-xs text-gray-400 font-bold uppercase tracking-wider mb-2">Current Password</label>
+                                        <input type="password" placeholder="••••••••" class="w-full bg-dark border border-white/10 rounded-xl px-4 py-3 text-white outline-none focus:border-brand/50 transition-colors">
+                                    </div>
+                                    <div>
+                                        <label class="block text-xs text-gray-400 font-bold uppercase tracking-wider mb-2">New Password</label>
+                                        <input type="password" placeholder="••••••••" class="w-full bg-dark border border-white/10 rounded-xl px-4 py-3 text-white outline-none focus:border-brand/50 transition-colors">
+                                    </div>
+                                    <div>
+                                        <label class="block text-xs text-gray-400 font-bold uppercase tracking-wider mb-2">Confirm New Password</label>
+                                        <input type="password" placeholder="••••••••" class="w-full bg-dark border border-white/10 rounded-xl px-4 py-3 text-white outline-none focus:border-brand/50 transition-colors">
+                                    </div>
+                                    <button type="button" class="bg-white/10 hover:bg-white/20 text-white font-bold py-3 px-6 rounded-xl transition-all text-sm w-full sm:w-auto mt-4 inline-block">
+                                        Update Password
+                                    </button>
+                                </form>
+                            </div>
+
+                            <div class="bg-dark-card border border-emerald-500/20 rounded-2xl p-6 shadow-xl">
+                                <div class="flex items-start justify-between">
+                                    <div>
+                                        <h3 class="text-lg font-bold mb-1">Two-Factor Authentication (2FA)</h3>
+                                        <p class="text-sm text-gray-400 mb-4 max-w-md">Add an extra layer of security to your account by requiring an authenticator code when logging in.</p>
+                                    </div>
+                                    <span class="bg-emerald-500/10 text-emerald-500 text-xs font-bold px-3 py-1 rounded-full border border-emerald-500/20"><i class="fa-solid fa-shield-check"></i> Enabled</span>
+                                </div>
+                                <button type="button" class="px-5 py-2.5 bg-dark border border-white/10 rounded-lg text-sm font-bold hover:bg-white/5 transition-colors">Manage 2FA</button>
+                            </div>
+                        </div>
+
+                        <!-- TAB: Billing -->
+                        <div x-show="activeTab === 'billing'" class="space-y-6" style="display: none;" x-transition.opacity.duration.300ms>
+                            <div class="bg-dark-card border border-white/10 rounded-2xl shadow-xl overflow-hidden">
+                                <div class="p-6 border-b border-white/5">
+                                    <h3 class="text-lg font-bold">Order History</h3>
+                                    <p class="text-sm text-gray-400">View your past challenge purchases and invoices.</p>
+                                </div>
+                                <div class="overflow-x-auto">
+                                    <table class="w-full text-left text-sm whitespace-nowrap">
+                                        <thead class="bg-dark/50 text-gray-400 border-b border-white/5 text-xs uppercase tracking-wider">
+                                            <tr>
+                                                <th class="px-6 py-4 font-semibold">Date</th>
+                                                <th class="px-6 py-4 font-semibold">Description</th>
+                                                <th class="px-6 py-4 font-semibold">Amount</th>
+                                                <th class="px-6 py-4 font-semibold">Status</th>
+                                                <th class="px-6 py-4 font-semibold text-center">Invoice</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody class="divide-y divide-white/5">
+                                            <tr class="hover:bg-white/[0.02] transition-colors">
+                                                <td class="px-6 py-4 font-medium">May 10, 2024</td>
+                                                <td class="px-6 py-4 text-gray-300">$100k 1-Step Challenge</td>
+                                                <td class="px-6 py-4 font-bold text-white">$499.00</td>
+                                                <td class="px-6 py-4">
+                                                    <span class="bg-emerald-500/10 text-emerald-500 text-xs font-bold px-2 py-1 rounded-md">Paid</span>
+                                                </td>
+                                                <td class="px-6 py-4 text-center">
+                                                    <button class="text-brand hover:text-brand-light transition-colors"><i class="fa-solid fa-download"></i></button>
+                                                </td>
+                                            </tr>
+                                            <tr class="hover:bg-white/[0.02] transition-colors">
+                                                <td class="px-6 py-4 font-medium">Mar 02, 2024</td>
+                                                <td class="px-6 py-4 text-gray-300">$50k 2-Step Challenge</td>
+                                                <td class="px-6 py-4 font-bold text-white">$299.00</td>
+                                                <td class="px-6 py-4">
+                                                    <span class="bg-emerald-500/10 text-emerald-500 text-xs font-bold px-2 py-1 rounded-md">Paid</span>
+                                                </td>
+                                                <td class="px-6 py-4 text-center">
+                                                    <button class="text-brand hover:text-brand-light transition-colors"><i class="fa-solid fa-download"></i></button>
+                                                </td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- TAB: KYC Verification -->
+                        <div x-show="activeTab === 'kyc'" class="space-y-6" style="display: none;" x-transition.opacity.duration.300ms>
+                            <div class="bg-gradient-to-r from-emerald-900/40 to-dark-card border border-emerald-500/30 rounded-2xl p-8 shadow-[0_0_30px_rgba(16,185,129,0.1)] text-center max-w-2xl mx-auto mt-8">
+                                <div class="w-20 h-20 rounded-full bg-emerald-500/20 text-emerald-500 flex items-center justify-center text-4xl mx-auto mb-6 shadow-lg shadow-emerald-500/20">
+                                    <i class="fa-solid fa-check"></i>
+                                </div>
+                                <h3 class="text-2xl font-bold mb-2">Identity Verified</h3>
+                                <p class="text-gray-300 mb-6">Your Know Your Customer (KYC) documentation has been successfully reviewed and approved. Your account is fully verified for payouts.</p>
+                                
+                                <div class="bg-dark/50 border border-white/5 rounded-xl p-4 inline-flex flex-col text-left mb-6">
+                                    <p class="text-[10px] text-gray-500 uppercase tracking-widest font-bold mb-1">Status</p>
+                                    <p class="font-bold text-emerald-400">Level 2 Verified</p>
+                                    <div class="my-2 border-t border-white/5"></div>
+                                    <p class="text-[10px] text-gray-500 uppercase tracking-widest font-bold mb-1">Approved On</p>
+                                    <p class="font-bold text-white">February 15, 2024</p>
+                                </div>
+                                
+                                <p class="text-xs text-gray-500">To update your identity documents, please contact support.</p>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </main>
+
+    <script>
+        function toggleSidebar() {
+            const sidebar = document.getElementById('sidebar');
+            const overlay = document.getElementById('sidebarOverlay');
+            if (sidebar.classList.contains('-translate-x-full')) {
+                sidebar.classList.remove('-translate-x-full');
+                overlay.classList.remove('hidden');
+            } else {
+                sidebar.classList.add('-translate-x-full');
+                overlay.classList.add('hidden');
+            }
+        }
+    </script>
+</body>
+</html>

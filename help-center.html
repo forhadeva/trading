@@ -1,0 +1,855 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Help Center | Fundifys</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Google Fonts: Outfit -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Outfit', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            DEFAULT: '#2563eb', // Blue
+                            dark: '#1d4ed8',
+                            light: '#3b82f6'
+                        },
+                        dark: {
+                            DEFAULT: '#020617', // Main UI background
+                            card: '#0f172a',    // Card background
+                            lighter: '#1e293b'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Outfit', sans-serif;
+            background-color: theme('colors.dark.DEFAULT');
+            color: white;
+        }
+
+        /* Custom Scrollbar for the sidebar */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: rgba(15, 23, 42, 0.5);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+    </style>
+</head>
+
+<body class="bg-dark text-white font-sans antialiased h-screen flex overflow-hidden selection:bg-brand selection:text-white">
+
+    <!-- Mobile Sidebar Overlay -->
+    <div id="sidebarOverlay" class="fixed inset-0 bg-black/50 backdrop-blur-sm z-40 hidden lg:hidden" onclick="toggleSidebar()"></div>
+
+    <!-- Sidebar -->
+    <aside id="sidebar" class="fixed lg:static inset-y-0 left-0 z-50 w-72 bg-dark-card border-r border-white/5 flex flex-col transform -translate-x-full lg:translate-x-0 transition-transform duration-300 shadow-2xl lg:shadow-none">
+                <!-- Logo -->
+        <div class="h-20 flex items-center px-8 border-b border-white/5 shrink-0">
+            <a href="index.html" class="flex items-center gap-3 group">
+                <img src="assest/logo.jpeg" alt="Fundifys Logo" class="w-8 h-8 rounded-lg group-hover:scale-110 transition-transform shadow-lg shadow-brand/20">
+                <span class="text-xl font-bold tracking-wide text-white">Fundifys</span>
+            </a>
+            <button onclick="toggleSidebar()" class="lg:hidden ml-auto text-gray-400 hover:text-white transition-colors">
+                <i class="fa-solid fa-xmark text-xl"></i>
+            </button>
+        </div>
+
+        <!-- Navigation Links -->
+        <nav class="flex-1 overflow-y-auto py-6 px-4 space-y-1.5 modern-scroll">
+            <a href="dashboard.html" class="flex items-center gap-3 px-4 py-3 rounded-xl text-gray-400 hover:text-white hover:bg-white/5 font-medium transition-colors">
+                <i class="fa-solid fa-chart-line w-5 text-center"></i> Dashboard
+            </a>
+            <a href="my-accounts.html" class="flex items-center gap-3 px-4 py-3 rounded-xl text-gray-400 hover:text-white hover:bg-white/5 font-medium transition-colors">
+                <i class="fa-solid fa-wallet w-5 text-center"></i> My Accounts
+            </a>
+            <a href="trading-analytics.html" class="flex items-center gap-3 px-4 py-3 rounded-xl text-gray-400 hover:text-white hover:bg-white/5 font-medium transition-colors">
+                <i class="fa-solid fa-chart-pie w-5 text-center"></i> Trading Analytics
+            </a>
+            <a href="active-trades.html" class="flex items-center gap-3 px-4 py-3 rounded-xl text-gray-400 hover:text-white hover:bg-white/5 font-medium transition-colors">
+                <i class="fa-solid fa-bolt w-5 text-center"></i> Active Trades
+            </a>
+            <a href="trade-history.html" class="flex items-center gap-3 px-4 py-3 rounded-xl text-gray-400 hover:text-white hover:bg-white/5 font-medium transition-colors">
+                <i class="fa-solid fa-clock-rotate-left w-5 text-center"></i> Trade History
+            </a>
+            <a href="risk-monitor.html" class="flex items-center gap-3 px-4 py-3 rounded-xl text-gray-400 hover:text-white hover:bg-white/5 font-medium transition-colors">
+                <i class="fa-solid fa-shield-halved w-5 text-center"></i> Risk Monitor
+            </a>
+            <a href="payouts.html" class="flex items-center gap-3 px-4 py-3 rounded-xl text-gray-400 hover:text-white hover:bg-white/5 font-medium transition-colors">
+                <i class="fa-solid fa-money-bill-transfer w-5 text-center"></i> Payouts
+            </a>
+            <a href="certificates.html" class="flex items-center gap-3 px-4 py-3 rounded-xl text-gray-400 hover:text-white hover:bg-white/5 font-medium transition-colors">
+                <i class="fa-solid fa-certificate w-5 text-center"></i> Certificates
+            </a>
+
+            <div class="pt-4 pb-2">
+                <p class="px-4 text-[10px] font-bold text-gray-500 uppercase tracking-widest">Support & Settings</p>
+            </div>
+
+            <a href="help-center.html" class="flex items-center gap-3 px-4 py-3 rounded-xl bg-brand/10 text-brand font-medium border border-brand/20 transition-colors">
+                <i class="fa-solid fa-circle-question w-5 text-center"></i> Help Center
+            </a>
+            <a href="profile.html" class="flex items-center gap-3 px-4 py-3 rounded-xl text-gray-400 hover:text-white hover:bg-white/5 font-medium transition-colors">
+                <i class="fa-solid fa-user-gear w-5 text-center"></i> Profile Settings
+            </a>
+        </nav>
+
+        <!-- User/Logout Area -->
+        <div class="p-4 border-t border-white/5 shrink-0">
+            <a href="login.html" class="flex items-center gap-3 px-4 py-3 rounded-xl text-gray-400 hover:text-red-400 hover:bg-red-400/10 font-medium transition-colors w-full">
+                <i class="fa-solid fa-arrow-right-from-bracket w-5 text-center"></i> Logout
+            </a>
+        </div>
+    </aside>
+
+    <!-- Main Content Wrapper -->
+    <main class="flex-1 flex flex-col h-full overflow-hidden relative" x-data="{ searchQuery: '', activeTab: 'faq' }">
+        <!-- Top Header -->
+        <header class="h-20 border-b border-white/5 flex items-center justify-between px-6 lg:px-10 shrink-0 bg-dark/80 backdrop-blur-md z-30">
+            <div class="flex items-center gap-4">
+                <button onclick="toggleSidebar()" class="lg:hidden text-gray-400 hover:text-white transition-colors">
+                    <i class="fa-solid fa-bars text-xl"></i>
+                </button>
+                <h1 class="text-xl font-bold hidden sm:block">Help Center</h1>
+            </div>
+
+            <div class="flex items-center gap-6">
+                <!-- Dropdown for Account Selection -->
+                <div class="hidden md:flex relative" x-data="{ accOpen: false }">
+                    <button @click="accOpen = !accOpen" @click.outside="accOpen = false" class="flex items-center gap-3 bg-white/5 border border-white/10 hover:border-brand/50 rounded-xl px-4 py-2 transition-colors">
+                        <div class="w-8 h-8 rounded bg-brand/20 text-brand flex items-center justify-center font-bold text-xs">P1</div>
+                        <div class="text-left">
+                            <p class="text-[10px] text-gray-400 uppercase font-bold tracking-widest leading-none mb-1">Active Account</p>
+                            <p class="text-sm font-bold leading-none">#847294821</p>
+                        </div>
+                        <i class="fa-solid fa-chevron-down text-gray-500 text-xs ml-2 transition-transform duration-300" :class="{'rotate-180': accOpen}"></i>
+                    </button>
+                    <!-- Account Dropdown Menu Placeholder -->
+                    <div x-show="accOpen" class="absolute right-0 top-full mt-2 w-full bg-dark-card border border-white/5 rounded-xl shadow-xl py-2 z-50 text-sm" style="display: none;">
+                        <a href="#" class="block px-4 py-2 hover:bg-white/5 text-brand bg-brand/5">#847294821 (Phase 1)</a>
+                        <a href="#" class="block px-4 py-2 hover:bg-white/5 text-gray-300">#992831122 (Phase 2)</a>
+                    </div>
+                </div>
+
+                <!-- Profile Dropdown -->
+                <div class="relative" x-data="{ profileOpen: false }">
+                    <div @click="profileOpen = !profileOpen" @click.outside="profileOpen = false" class="flex items-center gap-3 cursor-pointer group">
+                        <div class="w-10 h-10 rounded-full bg-brand flex items-center justify-center text-white font-bold border-2 border-dark group-hover:border-brand/50 transition-colors shadow-lg shadow-brand/20">
+                            JD
+                        </div>
+                        <div class="hidden sm:block">
+                            <p class="text-sm font-bold leading-tight">John Doe</p>
+                            <p class="text-xs text-gray-500">Trader</p>
+                        </div>
+                        <i class="fa-solid fa-chevron-down text-gray-500 text-xs hidden sm:block transition-transform duration-300" :class="{'rotate-180': profileOpen}"></i>
+                    </div>
+
+                    <!-- Dropdown Menu -->
+                    <div x-show="profileOpen" 
+                         x-transition:enter="transition ease-out duration-200"
+                         x-transition:enter-start="opacity-0 scale-95 translate-y-2"
+                         x-transition:enter-end="opacity-100 scale-100 translate-y-0"
+                         x-transition:leave="transition ease-in duration-150"
+                         x-transition:leave-start="opacity-100 scale-100 translate-y-0"
+                         x-transition:leave-end="opacity-0 scale-95 translate-y-2"
+                         class="absolute right-0 mt-4 w-56 bg-dark-card border border-white/5 rounded-2xl shadow-2xl py-2 z-50 text-sm font-medium"
+                         style="display: none;">
+                        
+                        <a href="profile.html" class="flex items-center gap-3 px-5 py-3 text-gray-300 hover:text-white hover:bg-white/5 transition-colors">
+                            <i class="fa-regular fa-user w-5 text-center text-gray-400"></i>
+                            Profile Settings
+                        </a>
+                        <a href="help-center.html" class="flex items-center gap-3 px-5 py-3 text-gray-300 hover:text-white hover:bg-white/5 transition-colors">
+                            <i class="fa-regular fa-circle-question w-5 text-center text-gray-400"></i>
+                            Help Center
+                        </a>
+                        <div class="my-1 border-y border-white/5 bg-white/[0.02]"></div>
+                        <a href="login.html" class="flex items-center gap-3 px-5 py-3 text-red-400 hover:text-red-300 hover:bg-red-400/10 transition-colors">
+                            <i class="fa-solid fa-arrow-right-from-bracket w-5 text-center text-red-400/70"></i>
+                            Logout
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Scrollable Content Area -->
+        <div class="flex-1 overflow-y-auto p-4 sm:p-6 lg:p-8 scroll-smooth modern-scroll" 
+             x-data="{ 
+                searchQuery: '', 
+                activeCategory: 'getting-started',
+                categories: [
+                    { id: 'getting-started', name: 'Getting Started', icon: 'fa-rocket' },
+                    { id: 'challenge-rules', name: 'Challenge Rules', icon: 'fa-list-check' },
+                    { id: 'trading-rules', name: 'Trading Rules', icon: 'fa-scale-balanced' },
+                    { id: 'funded-rules', name: 'Funded Account Rules', icon: 'fa-user-pen' },
+                    { id: 'payouts', name: 'Payouts', icon: 'fa-money-bill-transfer' },
+                    { id: 'payments', name: 'Payments & Refunds', icon: 'fa-credit-card' },
+                    { id: 'accounts', name: 'Accounts & Dashboard', icon: 'fa-desktop' },
+                    { id: 'violations', name: 'Violations & Technical', icon: 'fa-triangle-exclamation' }
+                ],
+                init() {
+                    const hash = window.location.hash.replace('#', '');
+                    if (hash && this.categories.find(c => c.id === hash)) {
+                        this.activeCategory = hash;
+                    }
+                }
+             }"
+             @hashchange.window="const hash = window.location.hash.replace('#', ''); if (hash && categories.find(c => c.id === hash)) activeCategory = hash;">
+            <div class="max-w-[1400px] mx-auto grid grid-cols-1 xl:grid-cols-12 gap-8">
+
+                <!-- Left Sidebar: Categories Navigation -->
+                <div class="xl:col-span-3 space-y-4">
+                    <div class="sticky top-0 bg-dark-card border border-white/10 rounded-3xl p-6 shadow-xl">
+                        <h3 class="text-xs font-bold text-gray-500 uppercase tracking-widest mb-4 px-2">Knowledge Categories</h3>
+                        <nav class="space-y-1">
+                            <template x-for="cat in categories" :key="cat.id">
+                                <button @click="activeCategory = cat.id" 
+                                    :class="activeCategory === cat.id ? 'bg-brand text-white' : 'text-gray-400 hover:text-white hover:bg-white/5'"
+                                    class="w-full flex items-center gap-3 px-4 py-3 rounded-xl font-medium transition-all text-sm group">
+                                    <div class="w-8 h-8 rounded-lg flex items-center justify-center bg-white/10 group-hover:bg-white/20 transition-colors">
+                                        <i :class="'fa-solid ' + cat.icon"></i>
+                                    </div>
+                                    <span x-text="cat.name"></span>
+                                    <i x-show="activeCategory === cat.id" class="fa-solid fa-chevron-right ml-auto text-xs opacity-50"></i>
+                                </button>
+                            </template>
+                        </nav>
+
+                        <div class="mt-8 pt-8 border-t border-white/5">
+                            <div class="bg-brand/10 border border-brand/20 rounded-2xl p-4 text-center">
+                                <p class="text-xs font-bold text-brand uppercase tracking-widest mb-2">Need Live Help?</p>
+                                <button onclick="document.dispatchEvent(new Event('openLiveChat'))" class="w-full bg-brand text-white text-sm font-bold py-2 rounded-lg hover:bg-brand-light transition-colors">
+                                    Chat with Support
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Content: Detailed Information -->
+                <div class="xl:col-span-9 space-y-8">
+                    
+                    <!-- Search Bar (Top of Content) -->
+                    <div class="relative group">
+                        <i class="fa-solid fa-magnifying-glass absolute left-6 top-1/2 transform -translate-y-1/2 text-gray-400 transition-colors group-focus-within:text-brand"></i>
+                        <input x-model="searchQuery" type="text" placeholder="Search for rules, drawdown, payouts, technical issues..." 
+                            class="w-full bg-dark-card border border-white/10 rounded-2xl pl-14 pr-6 py-4 outline-none focus:border-brand transition-all text-white placeholder-gray-500 shadow-xl">
+                    </div>
+
+                    <!-- Category Content Sections -->
+                    <div class="space-y-12">
+                        
+                        <!-- 1. Getting Started Section -->
+                        <section x-show="activeCategory === 'getting-started'" x-transition:enter="transition ease-out duration-300" x-transition:enter-start="opacity-0 translate-y-4" x-transition:enter-end="opacity-100 translate-y-0">
+                            <div class="mb-8">
+                                <h2 class="text-3xl font-bold text-white mb-2">Getting Started</h2>
+                                <p class="text-gray-400">Everything you need to know about Fundifys and how our model works.</p>
+                            </div>
+
+                            <div class="grid grid-cols-1 gap-4">
+                                <!-- What is Fundifys? -->
+                                <div x-data="{ open: true }" class="bg-dark-card border border-white/10 rounded-2xl overflow-hidden transition-all hover:border-brand/30 shadow-lg">
+                                    <button @click="open = !open" class="w-full px-6 py-5 flex items-center justify-between text-left font-bold bg-white/5">
+                                        <span class="text-lg">What is Fundifys?</span>
+                                        <i class="fa-solid fa-chevron-down text-sm transition-transform duration-300" :class="{'rotate-180': open}"></i>
+                                    </button>
+                                    <div x-show="open" x-collapse>
+                                        <div class="px-8 py-6 space-y-4 text-gray-300 border-t border-white/5 leading-relaxed">
+                                            <p>Fundifys is a proprietary trading evaluation platform designed to assess traders’ performance in a structured and rule-based trading environment. The platform allows participants to demonstrate their trading skills by operating within predefined risk parameters and performance objectives.</p>
+                                            <p>Fundifys focuses on identifying disciplined traders who can manage risk effectively, maintain consistency, and follow professional trading standards.</p>
+                                            
+                                            <div class="bg-dark p-6 rounded-xl border border-white/5 mt-4">
+                                                <h4 class="text-white font-bold mb-3 flex items-center gap-2">
+                                                    <i class="fa-solid fa-cube text-brand"></i> Our Model
+                                                </h4>
+                                                <p class="text-sm">Fundifys provides trading evaluation programs where participants trade within a simulated trading environment designed to reflect real market conditions.</p>
+                                                <ul class="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-4 text-sm">
+                                                    <li class="flex items-center gap-2"><i class="fa-solid fa-check text-brand text-[10px]"></i> Profit targets</li>
+                                                    <li class="flex items-center gap-2"><i class="fa-solid fa-check text-brand text-[10px]"></i> Maximum drawdown limits</li>
+                                                    <li class="flex items-center gap-2"><i class="fa-solid fa-check text-brand text-[10px]"></i> Daily risk limits</li>
+                                                    <li class="flex items-center gap-2"><i class="fa-solid fa-check text-brand text-[10px]"></i> Minimum trading activity</li>
+                                                </ul>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- How to Purchase a Challenge -->
+                                <div x-data="{ open: false }" class="bg-dark-card border border-white/10 rounded-2xl overflow-hidden transition-all hover:border-brand/30 shadow-lg" x-show="!searchQuery || 'purchase challenge'.includes(searchQuery.toLowerCase())">
+                                    <button @click="open = !open" class="w-full px-6 py-5 flex items-center justify-between text-left font-bold bg-white/5">
+                                        <span class="text-lg">How to Purchase a Challenge?</span>
+                                        <i class="fa-solid fa-chevron-down text-sm transition-transform duration-300" :class="{'rotate-180': open}"></i>
+                                    </button>
+                                    <div x-show="open" x-collapse>
+                                        <div class="px-8 py-6 space-y-6 text-gray-300 border-t border-white/5">
+                                            <div class="relative pl-8 space-y-6">
+                                                <div class="absolute left-3 top-0 bottom-0 w-0.5 bg-brand/30"></div>
+                                                
+                                                <div class="relative">
+                                                    <div class="absolute -left-[24px] top-0 w-4 h-4 rounded-full bg-brand border-4 border-dark-card shadow-lg shadow-brand/20"></div>
+                                                    <h4 class="font-bold text-white mb-1">Create Your Fundifys Account</h4>
+                                                    <p class="text-sm">Visit our website and click Sign Up. Provide your basic information to access your dashboard.</p>
+                                                </div>
+
+                                                <div class="relative">
+                                                    <div class="absolute -left-[24px] top-0 w-4 h-4 rounded-full bg-brand border-4 border-dark-card shadow-lg shadow-brand/20"></div>
+                                                    <h4 class="font-bold text-white mb-1">Select an Evaluation Program</h4>
+                                                    <p class="text-sm">Choose the challenge type and account size ($5K - $100K) that fits your goals.</p>
+                                                </div>
+
+                                                <div class="relative">
+                                                    <div class="absolute -left-[24px] top-0 w-4 h-4 rounded-full bg-brand border-4 border-dark-card shadow-lg shadow-brand/20"></div>
+                                                    <h4 class="font-bold text-white mb-1">Complete the Payment</h4>
+                                                    <p class="text-sm">Pay the one-time challenge fee using Crypto or Cards. Login credentials will be emailed to you instantly.</p>
+                                                </div>
+
+                                                <div class="relative">
+                                                    <div class="absolute -left-[24px] top-0 w-4 h-4 rounded-full bg-brand border-4 border-dark-card shadow-lg shadow-brand/20"></div>
+                                                    <h4 class="font-bold text-white mb-1">Start Your Evaluation</h4>
+                                                    <p class="text-sm">Log in to the platform and start trading according to the challenge rules.</p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </section>
+
+                        <!-- 2. Challenge Rules Section -->
+                        <section x-show="activeCategory === 'challenge-rules'" x-transition:enter="transition ease-out duration-300" x-transition:enter-start="opacity-0 translate-y-4" x-transition:enter-end="opacity-100 translate-y-0">
+                            <div class="mb-8">
+                                <h2 class="text-3xl font-bold text-white mb-2">Challenge Rules</h2>
+                                <p class="text-gray-400">Detailed explanation of our evaluation rules to ensure you stay on track.</p>
+                            </div>
+
+                            <div class="space-y-4">
+                                <!-- Profit Target -->
+                                <div x-data="{ open: false }" class="bg-dark-card border border-white/10 rounded-2xl overflow-hidden transition-all hover:border-brand/30 shadow-lg">
+                                    <button @click="open = !open" class="w-full px-6 py-5 flex items-center justify-between text-left font-bold bg-white/5">
+                                        <span class="text-lg">Profit Target Explained (10%)</span>
+                                        <i class="fa-solid fa-chevron-down text-sm transition-transform duration-300" :class="{'rotate-180': open}"></i>
+                                    </button>
+                                    <div x-show="open" x-collapse>
+                                        <div class="px-8 py-6 space-y-4 text-gray-300 border-t border-white/5">
+                                            <p>Fundifys requires traders to achieve a 10% profit target during the evaluation phase to demonstrate trading skill, strategy effectiveness, and proper risk management.</p>
+                                            <div class="bg-dark/50 p-4 rounded-xl border border-white/10">
+                                                <p class="text-sm font-bold text-white mb-2">How it works:</p>
+                                                <p class="text-sm">Traders must increase their account balance by 10% of the original account size while following all rules. The profit target is calculated based on the initial balance.</p>
+                                            </div>
+                                            <div class="grid grid-cols-2 gap-4 mt-2">
+                                                <div class="p-3 bg-white/5 rounded-lg border border-white/5">
+                                                    <p class="text-[10px] text-gray-500 uppercase font-bold">Account Size</p>
+                                                    <p class="text-sm font-bold">$100,000</p>
+                                                </div>
+                                                <div class="p-3 bg-brand/10 rounded-lg border border-brand/20">
+                                                    <p class="text-[10px] text-brand uppercase font-bold">Target Profit</p>
+                                                    <p class="text-sm font-bold">$10,000</p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Daily Drawdown -->
+                                <div x-data="{ open: false }" class="bg-dark-card border border-white/10 rounded-2xl overflow-hidden transition-all hover:border-brand/30 shadow-lg">
+                                    <button @click="open = !open" class="w-full px-6 py-5 flex items-center justify-between text-left font-bold bg-white/5">
+                                        <span class="text-lg">Daily Drawdown Rule (5%)</span>
+                                        <i class="fa-solid fa-chevron-down text-sm transition-transform duration-300" :class="{'rotate-180': open}"></i>
+                                    </button>
+                                    <div x-show="open" x-collapse>
+                                        <div class="px-8 py-6 space-y-4 text-gray-300 border-t border-white/5">
+                                            <p>The 5% Daily Drawdown Rule promotes responsible trading. This rule is static and is always calculated based on the original account size.</p>
+                                            <div class="bg-red-400/5 p-4 rounded-xl border border-red-400/20">
+                                                <p class="text-sm font-bold text-red-400 mb-2">Example ($100,000 Account):</p>
+                                                <ul class="text-sm space-y-2">
+                                                    <li class="flex items-center gap-2"><i class="fa-solid fa-circle-info"></i> Daily Drawdown Limit (5%): $5,000</li>
+                                                    <li class="flex items-center gap-2"><i class="fa-solid fa-xmark text-red-400"></i> Account must not drop below $95,000 (starting daily equity).</li>
+                                                </ul>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Max Drawdown -->
+                                <div x-data="{ open: false }" class="bg-dark-card border border-white/10 rounded-2xl overflow-hidden transition-all hover:border-brand/30 shadow-lg">
+                                    <button @click="open = !open" class="w-full px-6 py-5 flex items-center justify-between text-left font-bold bg-white/5">
+                                        <span class="text-lg">Maximum Drawdown Rule (10%)</span>
+                                        <i class="fa-solid fa-chevron-down text-sm transition-transform duration-300" :class="{'rotate-180': open}"></i>
+                                    </button>
+                                    <div x-show="open" x-collapse>
+                                        <div class="px-8 py-6 space-y-4 text-gray-300 border-t border-white/5">
+                                            <p>The 10% maximum drawdown rule applies across both Challenge and Funded phases. It protects capital by limiting the total amount of account balance/equity that can be lost from the starting value.</p>
+                                            <p class="text-sm">For a $100,000 account, the equity must never fall below $90,000 at any point.</p>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Minimum Trading Days -->
+                                <div x-data="{ open: false }" class="bg-dark-card border border-white/10 rounded-2xl overflow-hidden transition-all hover:border-brand/30 shadow-lg">
+                                    <button @click="open = !open" class="w-full px-6 py-5 flex items-center justify-between text-left font-bold bg-white/5">
+                                        <span class="text-lg">Minimum Trading Days</span>
+                                        <i class="fa-solid fa-chevron-down text-sm transition-transform duration-300" :class="{'rotate-180': open}"></i>
+                                    </button>
+                                    <div x-show="open" x-collapse>
+                                        <div class="px-8 py-6 space-y-4 text-gray-300 border-t border-white/5">
+                                            <p>Traders must complete a minimum of <strong>5 trading days</strong> during each evaluation phase. This ensures performance isn't just a result of a single high-risk trade.</p>
+                                            <p class="text-sm bg-blue-400/5 p-3 rounded-lg border border-blue-400/20 italic">"Reaching the profit target in fewer than five days will not immediately complete the phase."</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </section>
+
+                        <!-- 3. Trading Rules Section -->
+                        <section x-show="activeCategory === 'trading-rules'" x-transition:enter="transition ease-out duration-300" x-transition:enter-start="opacity-0 translate-y-4" x-transition:enter-end="opacity-100 translate-y-0">
+                            <div class="mb-8">
+                                <h2 class="text-3xl font-bold text-white mb-2">Trading Rules</h2>
+                                <p class="text-gray-400">Essential guidelines on allowed and prohibited strategies to ensure a fair environment.</p>
+                            </div>
+
+                            <div class="space-y-4">
+                                <!-- Allowed Strategies -->
+                                <div x-data="{ open: false }" class="bg-dark-card border border-white/10 rounded-2xl overflow-hidden transition-all hover:border-brand/30 shadow-lg">
+                                    <button @click="open = !open" class="w-full px-6 py-5 flex items-center justify-between text-left font-bold bg-white/5">
+                                        <span class="text-lg">Allowed Trading Strategies</span>
+                                        <i class="fa-solid fa-chevron-down text-sm transition-transform duration-300" :class="{'rotate-180': open}"></i>
+                                    </button>
+                                    <div x-show="open" x-collapse>
+                                        <div class="px-8 py-6 space-y-4 text-gray-300 border-t border-white/5">
+                                            <p>Traders are free to apply their own trading methods, including:</p>
+                                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                                <div class="flex items-center gap-3 p-3 bg-white/5 rounded-xl border border-white/5">
+                                                    <i class="fa-solid fa-chart-line text-brand"></i>
+                                                    <span>Day Trading</span>
+                                                </div>
+                                                <div class="flex items-center gap-3 p-3 bg-white/5 rounded-xl border border-white/5">
+                                                    <i class="fa-solid fa-magnifying-glass-chart text-brand"></i>
+                                                    <span>Technical Analysis</span>
+                                                </div>
+                                                <div class="flex items-center gap-3 p-3 bg-white/5 rounded-xl border border-white/5">
+                                                    <i class="fa-solid fa-bolt text-brand"></i>
+                                                    <span>Price Action</span>
+                                                </div>
+                                                <div class="flex items-center gap-3 p-3 bg-white/5 rounded-xl border border-white/5">
+                                                    <i class="fa-solid fa-arrow-trend-up text-brand"></i>
+                                                    <span>Trend Following</span>
+                                                </div>
+                                            </div>
+                                            <div class="bg-brand/10 p-4 rounded-xl border border-brand/20 mt-4">
+                                                <h5 class="text-brand font-bold text-sm mb-2">News Trading</h5>
+                                                <p class="text-xs">Generally allowed, but be aware of volatility and slippage. Strategies exploiting pricing delays are prohibited.</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Prohibited Strategies -->
+                                <div x-data="{ open: false }" class="bg-dark-card border border-white/10 rounded-2xl overflow-hidden transition-all hover:border-brand/30 shadow-lg">
+                                    <button @click="open = !open" class="w-full px-6 py-5 flex items-center justify-between text-left font-bold bg-white/5">
+                                        <span class="text-lg text-red-400">Prohibited Trading Strategies</span>
+                                        <i class="fa-solid fa-chevron-down text-sm transition-transform duration-300" :class="{'rotate-180': open}"></i>
+                                    </button>
+                                    <div x-show="open" x-collapse>
+                                        <div class="px-8 py-6 space-y-6 text-gray-300 border-t border-white/5">
+                                            <div>
+                                                <h4 class="font-bold text-white mb-2">Martingale Strategy</h4>
+                                                <p class="text-sm">Increasing position size after a loss to recover earlier losses is strictly prohibited as it leads to excessive risk.</p>
+                                            </div>
+                                            <div>
+                                                <h4 class="font-bold text-white mb-2">Grid Trading</h4>
+                                                <p class="text-sm">Placing multiple buy/sell orders at fixed intervals without stop-loss is not allowed due to high risk accumulation.</p>
+                                            </div>
+                                            <div>
+                                                <h4 class="font-bold text-white mb-2">Layering Rule</h4>
+                                                <p class="text-sm">Opening multiple positions at the same price level to bypass risk limits or manipulate performance is prohibited.</p>
+                                            </div>
+                                            <div class="bg-red-400/10 p-4 rounded-xl border border-red-400/20">
+                                                <h5 class="text-red-400 font-bold text-sm mb-1">Violation Consequence</h5>
+                                                <p class="text-xs">Accounts found using these strategies will be automatically disabled and terminated.</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- EAs & Copy Trading -->
+                                <div x-data="{ open: false }" class="bg-dark-card border border-white/10 rounded-2xl overflow-hidden transition-all hover:border-brand/30 shadow-lg">
+                                    <button @click="open = !open" class="w-full px-6 py-5 flex items-center justify-between text-left font-bold bg-white/5">
+                                        <span class="text-lg">EAs & Copy Trading</span>
+                                        <i class="fa-solid fa-chevron-down text-sm transition-transform duration-300" :class="{'rotate-180': open}"></i>
+                                    </button>
+                                    <div x-show="open" x-collapse>
+                                        <div class="px-8 py-6 space-y-6 text-gray-300 border-t border-white/5">
+                                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                                <div class="p-4 bg-dark rounded-xl border border-white/5">
+                                                    <h4 class="font-bold text-white mb-2 flex items-center gap-2">
+                                                        <i class="fa-solid fa-robot text-brand"></i> Expert Advisors (EAs)
+                                                    </h4>
+                                                    <p class="text-xs">Allowed during Step 1 and Step 2 evaluation phases. <strong>Not permitted on Funded Accounts.</strong></p>
+                                                </div>
+                                                <div class="p-4 bg-dark rounded-xl border border-white/5">
+                                                    <h4 class="font-bold text-white mb-2 flex items-center gap-2">
+                                                        <i class="fa-solid fa-clone text-brand"></i> Copy Trading
+                                                    </h4>
+                                                    <p class="text-xs">Only allowed between your own accounts during evaluation. <strong>Strictly prohibited on Funded Accounts.</strong></p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <!-- Multiple Accounts Policy -->
+                                <div x-data="{ open: false }" class="bg-dark-card border border-white/10 rounded-2xl overflow-hidden transition-all hover:border-brand/30 shadow-lg">
+                                    <button @click="open = !open" class="w-full px-6 py-5 flex items-center justify-between text-left font-bold bg-white/5">
+                                        <span class="text-lg">Multiple Accounts Policy</span>
+                                        <i class="fa-solid fa-chevron-down text-sm transition-transform duration-300" :class="{'rotate-180': open}"></i>
+                                    </button>
+                                    <div x-show="open" x-collapse>
+                                        <div class="px-8 py-6 space-y-4 text-gray-300 border-t border-white/5">
+                                            <p>Each trader is allowed to have only <strong>one account per challenge type</strong>. Creating additional accounts for the same challenge or funded program is strictly prohibited.</p>
+                                            <div class="p-4 bg-dark rounded-xl border border-white/5">
+                                                <h5 class="text-white font-bold text-xs mb-2 uppercase">Key Restrictions:</h5>
+                                                <ul class="text-xs space-y-2">
+                                                    <li><i class="fa-solid fa-circle-xmark text-red-500 mr-2"></i> Registering multiple accounts for the same challenge.</li>
+                                                    <li><i class="fa-solid fa-circle-xmark text-red-500 mr-2"></i> Using multiple accounts to hedge or bypass drawdown rules.</li>
+                                                    <li><i class="fa-solid fa-circle-xmark text-red-500 mr-2"></i> Performance manipulation via coordinated trading.</li>
+                                                </ul>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </section>
+
+                        <!-- 4. Funded Account Rules Section -->
+                        <section x-show="activeCategory === 'funded-rules'" x-transition:enter="transition ease-out duration-300" x-transition:enter-start="opacity-0 translate-y-4" x-transition:enter-end="opacity-100 translate-y-0">
+                            <div class="mb-8">
+                                <h2 class="text-3xl font-bold text-white mb-2">Funded Account Rules</h2>
+                                <p class="text-gray-400">Rules and expectations after you successfully pass the evaluation.</p>
+                            </div>
+
+                            <div class="space-y-4">
+                                <!-- Consistency Rule Detail -->
+                                <div x-data="{ open: true }" class="bg-dark-card border border-white/10 rounded-2xl overflow-hidden transition-all hover:border-brand/30 shadow-lg">
+                                    <button @click="open = !open" class="w-full px-6 py-5 flex items-center justify-between text-left font-bold bg-white/5">
+                                        <span class="text-lg">Consistency Rule (25%)</span>
+                                        <i class="fa-solid fa-chevron-down text-sm transition-transform duration-300" :class="{'rotate-180': open}"></i>
+                                    </button>
+                                    <div x-show="open" x-collapse>
+                                        <div class="px-8 py-6 space-y-4 text-gray-300 border-t border-white/5">
+                                            <p>The Profit Consistency Rule prevents traders from relying on a single large trade to generate most of their profits. <strong>The profit from a single trading day must not exceed 25% of the total profit</strong> earned during the payout period.</p>
+                                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                                <div class="p-4 bg-dark rounded-xl border border-white/5">
+                                                    <p class="text-[10px] text-brand font-bold uppercase mb-1">Pass Case</p>
+                                                    <p class="text-[10px]">Total Profit: $8,000<br>Max Single Day: $2,000 (25% of 8k)<br>Rule status: <span class="text-emerald-400 font-bold">Satisfied</span></p>
+                                                </div>
+                                                <div class="p-4 bg-dark rounded-xl border border-white/5">
+                                                    <p class="text-[10px] text-red-400 font-bold uppercase mb-1">Fail Case</p>
+                                                    <p class="text-[10px]">Total Profit: $8,000<br>Max Single Day: $4,500 (56% of 8k)<br>Rule status: <span class="text-red-400 font-bold">Violated</span></p>
+                                                </div>
+                                            </div>
+                                            <p class="text-xs italic text-gray-500">Note: Traders may continue trading to rebalance their profit distribution if the rule is not initially satisfied.</p>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- How Funded Accounts Work -->
+                                <div class="bg-dark-card border border-white/10 rounded-3xl p-8 relative overflow-hidden">
+                                    <div class="absolute top-0 right-0 p-8 opacity-10">
+                                        <i class="fa-solid fa-briefcase text-8xl"></i>
+                                    </div>
+                                    <h3 class="text-xl font-bold mb-4">Capital Allocation & Eligibility</h3>
+                                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8 text-gray-300">
+                                        <div class="space-y-3 text-sm">
+                                            <p><i class="fa-solid fa-circle-check text-brand mr-2"></i> Funded accounts operate with capital provided by Fundifys.</p>
+                                            <p><i class="fa-solid fa-circle-check text-brand mr-2"></i> Account size matches the evaluation program completed.</p>
+                                            <p><i class="fa-solid fa-circle-check text-brand mr-2"></i> Funded capital remains the property of Fundifys.</p>
+                                        </div>
+                                        <div class="p-6 bg-brand/5 rounded-2xl border border-brand/20">
+                                            <h4 class="text-white font-bold mb-2 text-sm">Profit Sharing Model</h4>
+                                            <p class="text-xs">Traders receive a percentage of generated profits. Net profits are distributed after compliance review.</p>
+                                        </div>
+                                    </div>
+
+                                    <div class="mt-8 pt-8 border-t border-white/5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                                        <div class="p-4 bg-dark rounded-xl border border-white/5">
+                                            <p class="text-[10px] text-gray-500 uppercase font-bold mb-1">Consistency Rule</p>
+                                            <p class="text-xs">Single day profit must not exceed 25% of total profits.</p>
+                                        </div>
+                                        <div class="p-4 bg-dark rounded-xl border border-white/5">
+                                            <p class="text-[10px] text-gray-500 uppercase font-bold mb-1">Overnight Holding</p>
+                                            <p class="text-xs">Allowed on Step 1 & 2. Not allowed on Instant accounts.</p>
+                                        </div>
+                                        <div class="p-4 bg-dark rounded-xl border border-white/5">
+                                            <p class="text-[10px] text-gray-500 uppercase font-bold mb-1">Weekend Crypto</p>
+                                            <p class="text-xs">Allowed on Step 1 & 2. Not allowed on Instant accounts.</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </section>
+
+                        <!-- 5. Payouts Section -->
+                        <section x-show="activeCategory === 'payouts'" x-transition:enter="transition ease-out duration-300" x-transition:enter-start="opacity-0 translate-y-4" x-transition:enter-end="opacity-100 translate-y-0">
+                            <div class="mb-8">
+                                <h2 class="text-3xl font-bold text-white mb-2">Payouts</h2>
+                                <p class="text-gray-400">Everything you need to know about profit sharing and receiving your funds.</p>
+                            </div>
+
+                            <div class="space-y-4">
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                    <div class="bg-dark-card border border-white/10 rounded-2xl p-6">
+                                        <h4 class="font-bold text-white mb-3 flex items-center gap-2">
+                                            <i class="fa-solid fa-hand-holding-dollar text-brand"></i> Payout Frequency
+                                        </h4>
+                                        <p class="text-sm text-gray-400 mb-4">Fundifys supports flexible payout schedules:</p>
+                                        <div class="flex gap-2">
+                                            <span class="px-3 py-1 bg-white/5 border border-white/5 rounded-full text-[10px] font-bold text-gray-400">BI-WEEKLY</span>
+                                            <span class="px-3 py-1 bg-white/5 border border-white/5 rounded-full text-[10px] font-bold text-gray-400">MONTHLY</span>
+                                        </div>
+                                    </div>
+                                    <div class="bg-dark-card border border-white/10 rounded-2xl p-6">
+                                        <h4 class="font-bold text-white mb-3 flex items-center gap-2">
+                                            <i class="fa-solid fa-percent text-brand"></i> Profit Split
+                                        </h4>
+                                        <p class="text-sm text-gray-400">Traders receive a predetermined percentage of net profits, often up to <strong>90%</strong> depending on the account agreement.</p>
+                                    </div>
+                                </div>
+
+                                <div x-data="{ open: false }" class="bg-dark-card border border-white/10 rounded-2xl overflow-hidden shadow-lg">
+                                    <button @click="open = !open" class="w-full px-6 py-5 flex items-center justify-between text-left font-bold bg-white/5">
+                                        <span class="text-lg">How to Request a Payout</span>
+                                        <i class="fa-solid fa-chevron-down text-sm transition-transform duration-300" :class="{'rotate-180': open}"></i>
+                                    </button>
+                                    <div x-show="open" x-collapse>
+                                        <div class="px-8 py-6 text-gray-300 border-t border-white/5">
+                                            <ol class="space-y-4 text-sm">
+                                                <li class="flex gap-3"><span class="w-6 h-6 rounded-full bg-brand/20 text-brand flex items-center justify-center font-bold shrink-0 text-xs">1</span> <span>Log in to your <strong>Trader Dashboard</strong>.</span></li>
+                                                <li class="flex gap-3"><span class="w-6 h-6 rounded-full bg-brand/20 text-brand flex items-center justify-center font-bold shrink-0 text-xs">2</span> <span>Navigate to the <strong>Payout</strong> section.</span></li>
+                                                <li class="flex gap-3"><span class="w-6 h-6 rounded-full bg-brand/20 text-brand flex items-center justify-center font-bold shrink-0 text-xs">3</span> <span>Select the withdrawal amount and your preferred method (Crypto/Bank Transfer).</span></li>
+                                                <li class="flex gap-3"><span class="w-6 h-6 rounded-full bg-brand/20 text-brand flex items-center justify-center font-bold shrink-0 text-xs">4</span> <span>Submit the request. Processing time is typically <strong>3–7 business days</strong>.</span></li>
+                                            </ol>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </section>
+
+                        <!-- 6. Payments & Refunds Section -->
+                        <section x-show="activeCategory === 'payments'" x-transition:enter="transition ease-out duration-300" x-transition:enter-start="opacity-0 translate-y-4" x-transition:enter-end="opacity-100 translate-y-0">
+                            <div class="mb-8">
+                                <h2 class="text-3xl font-bold text-white mb-2">Payments & Refunds</h2>
+                                <p class="text-gray-400">Secure transactions and our refund policy details.</p>
+                            </div>
+
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                <div class="bg-dark-card border border-white/10 rounded-2xl p-6">
+                                    <h4 class="font-bold text-white mb-3">Accepted Methods</h4>
+                                    <div class="flex flex-wrap gap-4">
+                                        <div class="flex items-center gap-2 px-3 py-2 bg-white/5 rounded-lg border border-white/5">
+                                            <i class="fa-brands fa-bitcoin text-orange-500"></i>
+                                            <span class="text-xs">Crypto (USDT/BTC)</span>
+                                        </div>
+                                        <div class="flex items-center gap-2 px-3 py-2 bg-white/5 rounded-lg border border-white/5">
+                                            <i class="fa-solid fa-credit-card text-blue-400"></i>
+                                            <span class="text-xs">Debit/Credit Cards</span>
+                                        </div>
+                                    </div>
+                                    <div class="mt-6 pt-6 border-t border-white/5">
+                                        <p class="text-xs font-bold text-emerald-400 mb-2 uppercase tracking-widest">Active Promo Code</p>
+                                        <div class="flex items-center justify-between p-3 bg-emerald-400/5 border border-emerald-400/20 rounded-xl">
+                                            <span class="text-sm font-mono font-bold text-emerald-400">JOINFUNDIFYS</span>
+                                            <i class="fa-regular fa-copy cursor-pointer hover:text-white transition-colors"></i>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="bg-dark-card border border-white/10 rounded-2xl p-6">
+                                    <h4 class="font-bold text-white mb-3">Refund Policy</h4>
+                                    <p class="text-xs text-gray-400 leading-relaxed">Challenge fees are generally <strong>non-refundable</strong> once the evaluation account has been issued. Refunds are only considered for duplicate payments or technical issues preventing account creation.</p>
+                                    <div class="mt-4 p-4 bg-red-400/5 rounded-xl border border-red-400/20">
+                                        <p class="text-[10px] font-bold text-red-400 uppercase tracking-widest mb-1">Warning: Chargebacks</p>
+                                        <p class="text-[10px] text-gray-500">Initiating a chargeback without contacting support results in immediate termination of all accounts.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </section>
+
+                        <!-- 7. Accounts & Dashboard Section -->
+                        <section x-show="activeCategory === 'accounts'" x-transition:enter="transition ease-out duration-300" x-transition:enter-start="opacity-0 translate-y-4" x-transition:enter-end="opacity-100 translate-y-0">
+                            <div class="mb-8">
+                                <h2 class="text-3xl font-bold text-white mb-2">Accounts & Dashboard</h2>
+                                <p class="text-gray-400">Manage your profile, track performance, and reset challenges.</p>
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                                <!-- Reset Challenge -->
+                                <div class="bg-dark-card border border-white/10 rounded-2xl p-6 hover:border-brand/30 transition-all group">
+                                    <div class="w-10 h-10 rounded-xl bg-orange-500/10 text-orange-500 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+                                        <i class="fa-solid fa-rotate"></i>
+                                    </div>
+                                    <h4 class="font-bold text-white mb-2">Reset Challenge</h4>
+                                    <p class="text-xs text-gray-400 mb-4">Violated a rule? You can reset your challenge from the "My Accounts" section for a fee.</p>
+                                    <button class="text-xs font-bold text-brand hover:underline">How to Reset &rarr;</button>
+                                </div>
+
+                                <!-- Password Security -->
+                                <div class="bg-dark-card border border-white/10 rounded-2xl p-6 hover:border-brand/30 transition-all group">
+                                    <div class="w-10 h-10 rounded-xl bg-emerald-500/10 text-emerald-500 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+                                        <i class="fa-solid fa-lock"></i>
+                                    </div>
+                                    <h4 class="font-bold text-white mb-2">Change Password</h4>
+                                    <p class="text-xs text-gray-400 mb-4">Update your dashboard or platform passwords at any time via Profile Settings.</p>
+                                    <button class="text-xs font-bold text-brand hover:underline">Update Now &rarr;</button>
+                                </div>
+
+                                <!-- Inactive Account -->
+                                <div class="bg-dark-card border border-white/10 rounded-2xl p-6 hover:border-brand/30 transition-all group">
+                                    <div class="w-10 h-10 rounded-xl bg-red-500/10 text-red-500 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+                                        <i class="fa-solid fa-power-off"></i>
+                                    </div>
+                                    <h4 class="font-bold text-white mb-2">Inactive Policy</h4>
+                                    <p class="text-xs text-gray-400 mb-4">Accounts with no trades for 30 consecutive days may be restricted. Contact support to reactivate.</p>
+                                    <button class="text-xs font-bold text-brand hover:underline">Learn More &rarr;</button>
+                                </div>
+                            </div>
+                        </section>
+
+                        <!-- 8. Violations & Technical Section -->
+                        <section x-show="activeCategory === 'violations'" x-transition:enter="transition ease-out duration-300" x-transition:enter-start="opacity-0 translate-y-4" x-transition:enter-end="opacity-100 translate-y-0">
+                            <div class="mb-8">
+                                <h2 class="text-3xl font-bold text-white mb-2">Violations & Technical Support</h2>
+                                <p class="text-gray-400">What happens when rules are hit and how to resolve technical issues.</p>
+                            </div>
+
+                            <div class="space-y-6">
+                                <!-- Rule Violations -->
+                                <div class="bg-dark-card border border-white/10 rounded-2xl p-8 shadow-xl">
+                                    <h3 class="text-xl font-bold text-white mb-6 flex items-center gap-2">
+                                        <i class="fa-solid fa-triangle-exclamation text-brand"></i> Rule Violations
+                                    </h3>
+                                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8 text-sm text-gray-300">
+                                        <div class="space-y-4">
+                                            <div class="p-4 bg-red-400/5 border border-red-400/10 rounded-xl">
+                                                <h4 class="font-bold text-white mb-1">What happens if a limit is hit?</h4>
+                                                <p class="text-xs">If a drawdown limit is breached, the account is automatically disabled and terminated. You can appeal via support if you believe it was an error.</p>
+                                            </div>
+                                            <div class="p-4 bg-white/5 border border-white/5 rounded-xl">
+                                                <h4 class="font-bold text-white mb-1">Appeal Process</h4>
+                                                <p class="text-xs">Submit a ticket via the "Contact Us" tab with your account number and proof of the issue. Most appeals are reviewed within 48 hours.</p>
+                                            </div>
+                                        </div>
+                                        <div class="space-y-2">
+                                            <p class="font-bold text-white mb-3">Common Termination Reasons:</p>
+                                            <ul class="space-y-2 text-xs">
+                                                <li class="flex items-center gap-2"><i class="fa-solid fa-xmark text-red-400 w-4"></i> Exceeding Max Daily Drawdown (5%)</li>
+                                                <li class="flex items-center gap-2"><i class="fa-solid fa-xmark text-red-400 w-4"></i> Exceeding Max Total Drawdown (10%)</li>
+                                                <li class="flex items-center gap-2"><i class="fa-solid fa-xmark text-red-400 w-4"></i> Using Prohibited Strategies (Martingale/Grid)</li>
+                                                <li class="flex items-center gap-2"><i class="fa-solid fa-xmark text-red-400 w-4"></i> Inactivity over 30 days</li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Technical Support -->
+                                <div class="bg-dark-card border border-white/10 rounded-2xl p-8 shadow-xl">
+                                    <h3 class="text-xl font-bold text-white mb-6 flex items-center gap-2">
+                                        <i class="fa-solid fa-microchip text-brand"></i> Technical Support
+                                    </h3>
+                                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                                        <div class="p-5 bg-dark border border-white/5 rounded-2xl text-center group">
+                                            <i class="fa-solid fa-download text-2xl text-brand mb-3 block group-hover:scale-110 transition-transform"></i>
+                                            <h4 class="text-sm font-bold mb-1">Platform Setup</h4>
+                                            <p class="text-[10px] text-gray-400">Guide to installing MT4, MT5, and Match-Trader.</p>
+                                        </div>
+                                        <div class="p-5 bg-dark border border-white/5 rounded-2xl text-center group">
+                                            <i class="fa-solid fa-wifi text-2xl text-brand mb-3 block group-hover:scale-110 transition-transform"></i>
+                                            <h4 class="text-sm font-bold mb-1">Connection Help</h4>
+                                            <p class="text-[10px] text-gray-400">Resolve "No Connection" or "Invalid Account" errors.</p>
+                                        </div>
+                                        <div class="p-5 bg-dark border border-white/5 rounded-2xl text-center group">
+                                            <i class="fa-solid fa-gauge-high text-2xl text-brand mb-3 block group-hover:scale-110 transition-transform"></i>
+                                            <h4 class="text-sm font-bold mb-1">Slippage & Spreads</h4>
+                                            <p class="text-[10px] text-gray-400">Understanding execution speed and market conditions.</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </section>
+
+                        <!-- Final Section: Common FAQs (Always visible at bottom when no search or matches) -->
+                        <div class="pt-12 border-t border-white/5" x-show="!searchQuery">
+                            <h3 class="text-xl font-bold mb-6">Quick Answers</h3>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                <div class="p-4 bg-white/5 rounded-xl border border-white/5 hover:border-brand/30 transition-colors cursor-pointer" @click="activeCategory = 'trading-rules'">
+                                    <p class="text-sm font-bold text-white mb-1">Can I trade news?</p>
+                                    <p class="text-xs text-gray-400">Yes, on evaluation. News restrictions apply to funded accounts.</p>
+                                </div>
+                                <div class="p-4 bg-white/5 rounded-xl border border-white/5 hover:border-brand/30 transition-colors cursor-pointer" @click="activeCategory = 'trading-rules'">
+                                    <p class="text-sm font-bold text-white mb-1">Can I hold trades overnight?</p>
+                                    <p class="text-xs text-gray-400">Allowed on Step 1 & 2. Prohibited on Instant funding.</p>
+                                </div>
+                                <div class="p-4 bg-white/5 rounded-xl border border-white/5 hover:border-brand/30 transition-colors cursor-pointer" @click="activeCategory = 'trading-rules'">
+                                    <p class="text-sm font-bold text-white mb-1">Can I trade crypto on weekends?</p>
+                                    <p class="text-xs text-gray-400">Yes, as crypto markets operate 24/7. Same rules apply.</p>
+                                </div>
+                                <div class="p-4 bg-white/5 rounded-xl border border-white/5 hover:border-brand/30 transition-colors cursor-pointer">
+                                    <p class="text-sm font-bold text-white mb-1">Is Fundify available worldwide?</p>
+                                    <p class="text-xs text-gray-400">Yes, we serve traders globally except in restricted jurisdictions.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- We can integrate a fake live chat open dispatch logic here, mimicking what user wanted earlier if they had a global chat widget -->
+    <script>
+        document.addEventListener('openLiveChat', function() {
+            // Logic to open live chat widget goes here.
+            alert("Live chat feature connection triggered. Widget would pop open here.");
+        });
+
+        function toggleSidebar() {
+            const sidebar = document.getElementById('sidebar');
+            const overlay = document.getElementById('sidebarOverlay');
+            if (sidebar.classList.contains('-translate-x-full')) {
+                sidebar.classList.remove('-translate-x-full');
+                overlay.classList.remove('hidden');
+            } else {
+                sidebar.classList.add('-translate-x-full');
+                overlay.classList.add('hidden');
+            }
+        }
+    </script>
+</body>
+</html>
